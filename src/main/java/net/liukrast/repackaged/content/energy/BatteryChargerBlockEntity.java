@@ -218,7 +218,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
         animationTicks = CYCLE;
 
         attemptToRedstoneCharge();
-        ((PackagerBlockEntityAccessor) this).getAdvancement().awardPlayer(AllAdvancements.PACKAGER);
+        awardPlayer();
         triggerStockCheck();
         notifyUpdate();
     }
@@ -290,7 +290,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
             animationTicks = CYCLE;
             attemptToCharge();
         }
-        ((PackagerBlockEntityAccessor) this).getAdvancement().awardPlayer(AllAdvancements.PACKAGER);
+        awardPlayer();
         triggerStockCheck();
         notifyUpdate();
     }
@@ -430,5 +430,10 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
         }
         notifyUpdate();
         return false;
+    }
+
+    @Override
+    public void awardPlayer() {
+        ((PackagerBlockEntityAccessor) this).getAdvancement().awardPlayer(AllAdvancements.PACKAGER);
     }
 }

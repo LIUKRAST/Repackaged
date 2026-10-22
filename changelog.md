@@ -7,6 +7,7 @@ Fixes
 - [Rare bottles are missing models and translation key](https://github.com/LIUKRAST/Repackaged/issues/21)
 - [Missing Packager Connector recipe](https://github.com/LIUKRAST/Repackaged/issues/25)
 - [Battery Charger model has Z-fighting](https://github.com/LIUKRAST/Repackaged/issues/29)
+- [Gauges do not send energy ingredient for recipes](https://github.com/LIUKRAST/Repackaged/issues/41)
 
 Features
 - [Configurable bottle jar capacity](https://github.com/LIUKRAST/Repackaged/issues/16)

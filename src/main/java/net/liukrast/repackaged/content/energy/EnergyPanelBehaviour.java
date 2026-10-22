@@ -15,6 +15,8 @@ import net.liukrast.repackaged.registry.RepackagedStockInventoryTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
@@ -36,8 +38,7 @@ public class EnergyPanelBehaviour extends StockPanelBehaviour<Energy, EnergyStac
 
     public EnergyPanelBehaviour(PanelType<?> type, FactoryPanelBlockEntity be, FactoryPanelBlock.PanelSlot slot) {
         super(RepackagedStockInventoryTypes.ENERGY.get(), type, be, slot);
-        this.filter = new EnergyStack(0, Optional.empty());
-
+        this.filter = new EnergyStack(0, Optional.empty()).filter();
     }
 
     @Override
@@ -46,14 +47,18 @@ public class EnergyPanelBehaviour extends StockPanelBehaviour<Energy, EnergyStac
     }
 
     @Override
+    public void easyRead(CompoundTag nbt, HolderLookup.Provider registries, boolean clientPacket) {
+        super.easyRead(nbt, registries, clientPacket);
+        filter = filter.filter();
+    }
+
+    @Override
     public EnergyStack parseFromHeldItem(ItemStack itemStack) {
         throw new IllegalCallerException("Unreachable statement");
     }
 
     @Override
-    public void setItem(Player player, InteractionHand hand, Direction side, BlockHitResult hitResult, boolean client) {
-
-    }
+    public void setItem(Player player, InteractionHand hand, Direction side, BlockHitResult hitResult, boolean client) {}
 
     @Override
     public boolean isFilterEmpty() {
@@ -71,9 +76,7 @@ public class EnergyPanelBehaviour extends StockPanelBehaviour<Energy, EnergyStac
     }
 
     @Override
-    public void render(float v, PoseStack poseStack, MultiBufferSource multiBufferSource, int i, int i1) {
-
-    }
+    public void render(float v, PoseStack poseStack, MultiBufferSource multiBufferSource, int i, int i1) {}
 
     @Override
     public Component getHoverName() {

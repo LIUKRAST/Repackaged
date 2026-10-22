@@ -23,7 +23,7 @@ public class EnergyStack {
     );
 
     private int amount;
-    private Optional<String> owner;
+    private final Optional<String> owner;
 
     public EnergyStack(int amount, Optional<String> owner) {
         this.amount = amount;
@@ -45,5 +45,14 @@ public class EnergyStack {
 
     public boolean isEmpty() {
         return amount == 0;
+    }
+
+    public EnergyStack filter() {
+        return new EnergyStack(amount, owner) {
+            @Override
+            public boolean isEmpty() {
+                return false;
+            }
+        };
     }
 }
