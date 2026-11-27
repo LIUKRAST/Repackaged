@@ -44,3 +44,7 @@ config = "${mod_id}.mixins.json"
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
+[[dependencies."${mod_id}"]]
+    modId="create_factory_logistics"
+    type="incompatible"
+    reason="Repackaged does not support Create Factory Logistics yet: support is planned. Deployer and Extra Gauges work with it. Learn more at https://github.com/LIUKRAST/Deployer/blob/master/fl.md"

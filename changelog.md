@@ -18,3 +18,7 @@ Features
 - Batteries will now spawn a lightning when opened if they contain more than 100.000⚡ (configurable)
 - ValueEditBox implementation
 - New Chinese (simplified), Russian, Japanese and German localisation
+
+Compatibility
+- Create Factory Logistics is marked as incompatible: Deployer and Extra Gauges now work with it, Repackaged does not yet (support is planned, see [fl.md](https://github.com/LIUKRAST/Deployer/blob/master/fl.md))
+- Built against compat_manager 1.0.8, so the Create Stock Bridge mixins load only when that mod is installed
