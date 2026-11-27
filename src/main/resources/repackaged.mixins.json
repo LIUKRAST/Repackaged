@@ -7,6 +7,8 @@
   "package": "net.liukrast.repackaged.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+	"compat.createstockbridge.BridgeBehaviourMixin",
+	"compat.createstockbridge.StockBridgeBlockEntityMixin",
 	"CrafterUnpackingHandlerMixin",
 	"DefaultUnpackingHandlerMixin",
 	"PackageEntityMixin",
