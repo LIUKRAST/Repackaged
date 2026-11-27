@@ -1,6 +1,5 @@
 package net.liukrast.repackaged.content.energy;
 
-import com.simibubi.create.content.logistics.stockTicker.StockKeeperRequestMenu;
 import net.liukrast.deployer.lib.helper.GuiRenderingHelpers;
 import net.liukrast.deployer.lib.logistics.packager.AbstractInventorySummary;
 import net.liukrast.deployer.lib.logistics.packager.StockInventoryType;
@@ -39,8 +38,8 @@ public class EnergyTabScreen extends KeeperTabScreen implements ProvidesOrder<En
     private int cached = 0;
     public int amountToOrder = 0;
 
-    public EnergyTabScreen(KeeperSourceContext context, StockKeeperRequestMenu menu) {
-        super(context, menu, Component.translatable("stock_inventory_type.repackaged.energy"), RepackagedItems.STANDARD_BATTERIES.getFirst().asItem());
+    public EnergyTabScreen(KeeperSourceContext context) {
+        super(context, Component.translatable("stock_inventory_type.repackaged.energy"), RepackagedItems.STANDARD_BATTERIES.getFirst().asItem());
     }
 
     @Override
