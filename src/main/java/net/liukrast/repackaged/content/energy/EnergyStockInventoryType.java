@@ -168,7 +168,7 @@ public class EnergyStockInventoryType extends StockInventoryType<Energy, EnergyS
 
         @Override
         public boolean isBulky(Energy key) {
-            return false;
+            return true;
         }
 
         @Override

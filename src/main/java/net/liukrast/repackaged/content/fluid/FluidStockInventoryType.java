@@ -134,7 +134,7 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
 
         @Override
         public boolean isBulky(Fluid key) {
-            return false;
+            return true;
         }
 
         @Override
