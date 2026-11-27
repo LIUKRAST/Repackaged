@@ -117,6 +117,11 @@ neoForge {
     }
 }
 
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
 dependencies {
     implementation("com.simibubi.create:create-${minecraft_version}:${create_version}") { transitive = false }
     implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
@@ -124,7 +129,7 @@ dependencies {
     runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
 
-    implementation(jarJar("io.github.llamalad7:mixinextras-neoforge:0.5.0"))
+    implementation(jarJar("io.github.llamalad7:mixinextras-neoforge:0.5.5") { version { strictly "[0.5.0,)"; prefer "0.5.5" } })
 
     implementation("net.liukrast:deployer-1.21.1:${deployer_version}")
     implementation("net.liukrast:compat_manager-${minecraft_version}:${compat_manager_version}")
@@ -132,20 +137,23 @@ dependencies {
     // compile against the JEI API but do not include it at runtime
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
     // at runtime, use the full JEI jar for NeoForge
-    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
     implementation fileTree(dir: "${rootDir}/libs", include: ['*.jar'])
 
-    implementation "curse.maven:createaddition-439890:7518252"
-    implementation "curse.maven:immersive-engineering-231951:6733669"
-    implementation "curse.maven:mekanism-268560:7904058"
+    localRuntime "curse.maven:createaddition-439890:7518252"
+    localRuntime "curse.maven:immersive-engineering-231951:6733669"
+    localRuntime "curse.maven:mekanism-268560:7904058"
 
-    implementation "curse.maven:architectury-api-419699:5786327"
-    implementation "curse.maven:guideme-1173950:7127444"
-    implementation "curse.maven:create-stock-bridge-1256341:8044769"
-    implementation "curse.maven:applied-flux-965012:7429565"
-    implementation "curse.maven:applied-energistics-2-223794:7027323"
-    implementation "curse.maven:glodium-957920:5821676"
+    localRuntime "curse.maven:architectury-api-419699:5786327"
+    localRuntime "curse.maven:guideme-1173950:7127444"
+    compileOnly "curse.maven:create-stock-bridge-1256341:8044769"
+    localRuntime "curse.maven:create-stock-bridge-1256341:8044769"
+    compileOnly "curse.maven:applied-flux-965012:7429565"
+    localRuntime "curse.maven:applied-flux-965012:7429565"
+    compileOnly "curse.maven:applied-energistics-2-223794:7027323"
+    localRuntime "curse.maven:applied-energistics-2-223794:7027323"
+    localRuntime "curse.maven:glodium-957920:5821676"
 
 }
 
@@ -166,6 +174,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
             neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
             loader_version_range   : loader_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
