@@ -9,6 +9,7 @@ Fixes
 - [Battery Charger model has Z-fighting](https://github.com/LIUKRAST/Repackaged/issues/29)
 - [Gauges do not send energy ingredient for recipes](https://github.com/LIUKRAST/Repackaged/issues/41)
 - [Alt+scroll does not work in the recipe menu for energy gauges](https://github.com/LIUKRAST/Repackaged/issues/42)
+- [Bottles and batteries can't be turned into Package Couriers planes](https://github.com/LIUKRAST/Repackaged/issues/44)
 
 Features
 - [Configurable bottle jar capacity](https://github.com/LIUKRAST/Repackaged/issues/16)
