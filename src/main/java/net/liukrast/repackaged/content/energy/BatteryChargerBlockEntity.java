@@ -42,6 +42,38 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
     protected List<Integer> requestedAmountQueue = new LinkedList<>();
     protected boolean isCharging = false;
     protected boolean isUnwrappingEnergy = false;
+    protected final ChargerEnergyBuffer buffer = new ChargerEnergyBuffer(this::setChanged);
+    private final IEnergyStorage externalInput = new IEnergyStorage() {
+        @Override
+        public int receiveEnergy(int toReceive, boolean simulate) {
+            return canReceive() ? buffer.receiveEnergy(toReceive, simulate) : 0;
+        }
+
+        @Override
+        public int extractEnergy(int toExtract, boolean simulate) {
+            return 0;
+        }
+
+        @Override
+        public int getEnergyStored() {
+            return buffer.getEnergyStored();
+        }
+
+        @Override
+        public int getMaxEnergyStored() {
+            return buffer.getMaxEnergyStored();
+        }
+
+        @Override
+        public boolean canExtract() {
+            return false;
+        }
+
+        @Override
+        public boolean canReceive() {
+            return !usesExternalStorage();
+        }
+    };
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
@@ -56,6 +88,19 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
                 .translate(isCharging ? "gui.battery_charger.status.charging" : isUnwrappingEnergy ? "gui.battery_charger.status.discharging" : "gui.battery_charger.status.idle")
                 .style(ChatFormatting.AQUA)
                 .forGoggles(tooltip, 1);
+
+        if (!usesExternalStorage()) {
+            Repackaged.CONSTANTS
+                    .translate("gui.battery_charger.buffer")
+                    .style(ChatFormatting.GRAY)
+                    .forGoggles(tooltip, 0);
+            Repackaged.CONSTANTS
+                    .text(buffer.getEnergyStored() + "⚡")
+                    .style(ChatFormatting.GOLD)
+                    .add(Repackaged.CONSTANTS.text("/").style(ChatFormatting.GRAY))
+                    .add(Repackaged.CONSTANTS.text(buffer.getMaxEnergyStored() + "⚡").style(ChatFormatting.DARK_GRAY))
+                    .forGoggles(tooltip, 1);
+        }
 
         IEnergyStorage batteryStorage = getRenderedBox().getCapability(Capabilities.EnergyStorage.ITEM);
         if (batteryStorage == null)
@@ -81,7 +126,16 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
     @Override
     protected CapManipulationBehaviourBase<IEnergyStorage, ? extends CapManipulationBehaviourBase<?, ?>> createTargetInventory() {
         return new EnergyManipulationBehaviour(this, CapManipulationBehaviourBase.InterfaceProvider.oppositeOfBlockFacing())
+                .withFallback(() -> buffer)
                 .withFilter(this::supportsBlockEntity);
+    }
+
+    public IEnergyStorage getExternalInput() {
+        return externalInput;
+    }
+
+    public boolean usesExternalStorage() {
+        return targetInventory instanceof EnergyManipulationBehaviour behaviour && behaviour.hasExternalInventory();
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
@@ -116,6 +170,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
             requestedAmountQueue.add(i.getAsInt());
         }
         isUnwrappingEnergy = compound.getBoolean("isUnwrappingEnergy");
+        buffer.setEnergy(compound.getInt("BufferedEnergy"));
 
     }
 
@@ -129,6 +184,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
         }
         compound.put("QueueAmounts", listTag);
         compound.putBoolean("isUnwrappingEnergy", isUnwrappingEnergy);
+        compound.putInt("BufferedEnergy", buffer.getEnergyStored());
     }
 
     @Override

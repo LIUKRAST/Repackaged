@@ -54,6 +54,7 @@ public class RepackagedLanguageProvider extends DeployerLanguageProviderImpl {
         addPrefixed("gui.battery_charger.status.discharging", "Discharging");
         addPrefixed("gui.battery_charger.status.idle", "Idle");
         addPrefixed("gui.battery_charger.progress", "Progress:");
+        addPrefixed("gui.battery_charger.buffer", "Internal buffer:");
 
         createPonder(
                 RepackagedBlocks.BATTERY_CHARGER.asItem(),

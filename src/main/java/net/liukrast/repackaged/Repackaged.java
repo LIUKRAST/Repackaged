@@ -83,6 +83,12 @@ public class Repackaged {
                 (be, context) -> be.inventory
         );
 
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                RepackagedBlockEntityTypes.BATTERY_CHARGER.get(),
+                (be, context) -> be.getExternalInput()
+        );
+
         event.registerItem(
                 Capabilities.EnergyStorage.ITEM,
                 (stack, $) -> new ComponentEnergyStorage(stack, RepackagedDataComponents.BATTERY_CONTENTS.get(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt()),

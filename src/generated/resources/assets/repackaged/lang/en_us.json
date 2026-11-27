@@ -15,6 +15,7 @@
   "item.repackaged.rare_bottle.oxidized_copper": "Rare Oxidized Copper Bottle",
   "item.repackaged.rare_bottle.weathered_copper": "Rare Weathered Copper Bottle",
   "itemGroup.repackaged": "Create: Repackaged",
+  "repackaged.gui.battery_charger.buffer": "Internal buffer:",
   "repackaged.gui.battery_charger.info_header": "Battery Charger",
   "repackaged.gui.battery_charger.progress": "Progress:",
   "repackaged.gui.battery_charger.status": "Status:",

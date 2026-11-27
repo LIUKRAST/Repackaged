@@ -41,6 +41,10 @@ public class RepackagedConfig {
                 .comment("REQUIRES RESTART!")
                 .defineInRange("bottleCapacity", 1000, 1, Integer.MAX_VALUE);
 
+        public static final ModConfigSpec.IntValue BATTERY_CHARGER_BUFFER = BUILDER
+                .comment("Defines how much energy a battery charger can buffer when there is no energy storage behind it")
+                .defineInRange("batteryChargerBuffer", 500_000, 1, Integer.MAX_VALUE);
+
         static final ModConfigSpec SPEC = BUILDER.build();
     }
 }
