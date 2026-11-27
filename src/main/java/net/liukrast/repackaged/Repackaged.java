@@ -8,6 +8,7 @@ import net.liukrast.repackaged.content.logistics.VanillaCrafterUnpackingHandler;
 import net.liukrast.repackaged.datagen.*;
 import net.liukrast.repackaged.datagen.loot.RepackagedBlockLootSubProvider;
 import net.liukrast.repackaged.datagen.tags.RepackagedBlockTagsProvider;
+import net.liukrast.repackaged.datagen.tags.RepackagedItemTagsProvider;
 import net.liukrast.repackaged.registry.*;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -107,6 +108,7 @@ public class Repackaged {
         generator.addProvider(event.includeClient(), new RepackagedBlockStateProvider(packOutput, helper));
         var blockTagProvider = new RepackagedBlockTagsProvider(packOutput, lookupProvider, helper);
         generator.addProvider(event.includeServer(), blockTagProvider);
+        generator.addProvider(event.includeServer(), new RepackagedItemTagsProvider(packOutput, lookupProvider, blockTagProvider.contentsGetter(), helper));
         generator.addProvider(event.includeServer(), new RepackagedRecipeProvider(packOutput, lookupProvider));
         var dataPackProvider = new RepackagedDatapackBuiltinEntriesProvider(packOutput, lookupProvider);
         generator.addProvider(event.includeServer(), dataPackProvider);
