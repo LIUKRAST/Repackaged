@@ -12,6 +12,7 @@ Fixes
 - [Bottles and batteries can't be turned into Package Couriers planes](https://github.com/LIUKRAST/Repackaged/issues/44)
 
 Features
+- [Create Stock Bridge: fluids and energy (with Applied Flux) stored in AE2 can be ordered through a fluid packager or battery charger placed against the bridge](https://github.com/LIUKRAST/Repackaged/issues/19)
 - [Battery Chargers accept energy from outside into an internal buffer, so they work with Create: Power Grid's Device Connector](https://github.com/LIUKRAST/Repackaged/issues/43)
 - [Configurable bottle jar capacity](https://github.com/LIUKRAST/Repackaged/issues/16)
 - Batteries will now spawn a lightning when opened if they contain more than 100.000⚡ (configurable)
