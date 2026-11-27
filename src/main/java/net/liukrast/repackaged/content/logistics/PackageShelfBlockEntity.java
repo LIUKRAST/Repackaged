@@ -7,7 +7,7 @@ import com.simibubi.create.content.logistics.packager.repackager.RepackagerBlock
 import net.createmod.catnip.codecs.CatnipCodecUtils;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.liukrast.deployer.lib.logistics.packager.GenericPackageItem;
-import net.liukrast.deployer.lib.mixinExtensions.RBEExtension;
+import net.liukrast.deployer.lib.helper.CreateHelpers;
 import net.liukrast.repackaged.registry.RepackagedBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -93,7 +93,7 @@ public class PackageShelfBlockEntity extends RepackagerBlockEntity {
             if (extracted.isEmpty() || !PackageItem.isPackage(extracted))
                 continue;
             boolean fragmented = extracted.getItem() instanceof GenericPackageItem ?
-                    ((RBEExtension)this).deployer$getGenericRepackageHelper().isFragmented(extracted)
+                    CreateHelpers.getGenericRepackageHelper(this).isFragmented(extracted)
                     : repackageHelper.isFragmented(extracted);
 
             if (!fragmented) {

@@ -6,7 +6,7 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
 import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.neoforge.NeoForgeTypes;
-import net.liukrast.deployer.lib.mixinExtensions.RRSExtension;
+import net.liukrast.deployer.lib.helper.ClientRegisterHelpers;
 import net.liukrast.repackaged.content.fluid.FluidRequesterTabScreen;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.Minecraft;
@@ -26,7 +26,7 @@ public class GhostFluidHandler implements IGhostIngredientHandler<RedstoneReques
         List<Target<I>> targets = new LinkedList<>();
         if(ingredient.getType() != NeoForgeTypes.FLUID_STACK && ingredient.getType() != VanillaTypes.ITEM_STACK) return targets;
         if(ingredient.getIngredient() instanceof ItemStack stack && FilterItemStack.of(stack).fluid(Minecraft.getInstance().level).isEmpty()) return targets;
-        if(((RRSExtension)gui).deployer$getTab() instanceof FluidRequesterTabScreen fRTS) {
+        if(ClientRegisterHelpers.getSelectedRequesterTab(gui) instanceof FluidRequesterTabScreen fRTS) {
             for(int i = 0; i < 9; i++) {
                 targets.add(new GhostTarget<>(gui.getGuiLeft(), gui.getGuiTop(), fRTS, i));
             }

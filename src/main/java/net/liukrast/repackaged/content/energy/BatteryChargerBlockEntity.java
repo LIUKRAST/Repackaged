@@ -5,14 +5,12 @@ import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.content.logistics.packager.PackagerBlock;
 import com.simibubi.create.content.logistics.packager.PackagerItemHandler;
-import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.blockEntity.behaviour.inventory.CapManipulationBehaviourBase;
 import net.liukrast.deployer.lib.logistics.OrderStockTypeData;
 import net.liukrast.deployer.lib.logistics.packager.AbstractPackagerBlockEntity;
 import net.liukrast.deployer.lib.logistics.packager.GenericPackageItem;
 import net.liukrast.deployer.lib.logistics.packager.GenericPackagingRequest;
 import net.liukrast.deployer.lib.logistics.packager.StockInventoryType;
-import net.liukrast.deployer.lib.mixin.accessors.PackagerBlockEntityAccessor;
 import net.liukrast.deployer.lib.registry.DeployerDataComponents;
 import net.liukrast.repackaged.Repackaged;
 import net.liukrast.repackaged.registry.RepackagedBlockEntityTypes;
@@ -486,10 +484,5 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
         }
         notifyUpdate();
         return false;
-    }
-
-    @Override
-    public void awardPlayer() {
-        ((PackagerBlockEntityAccessor) this).getAdvancement().awardPlayer(AllAdvancements.PACKAGER);
     }
 }
