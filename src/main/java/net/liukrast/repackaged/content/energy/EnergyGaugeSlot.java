@@ -112,6 +112,6 @@ public class EnergyGaugeSlot extends StockSlot<EnergyStack, EnergyPanelBehaviour
 
     @Override
     public int scrollAmount(boolean ctrlDown, boolean shiftDown, boolean altDown) {
-        return ctrlDown ? 1000 : shiftDown ? 1 : 100;
+        return ctrlDown ? 1000 : shiftDown ? 1 : altDown ? 100_000 : 100;
     }
 }

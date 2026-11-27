@@ -42,7 +42,7 @@ public class EnergyRequesterTabScreen extends RequesterTabScreen<EnergyStack> {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        int scrollAmount = hasControlDown() ? 1000 : hasShiftDown() ? 1 : 100;
+        int scrollAmount = hasControlDown() ? 1000 : hasShiftDown() ? 1 : hasAltDown() ? 100_000 : 100;
         int scrolled = Mth.clamp(
                 (int)(amount + Math.signum(scrollY) * scrollAmount),
                 0,
