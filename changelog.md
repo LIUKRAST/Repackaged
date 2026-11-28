@@ -12,7 +12,6 @@ Fixes
 - [Bottles and batteries can't be turned into Package Couriers planes](https://github.com/LIUKRAST/Repackaged/issues/44)
 - [Packager Connectors and Battery Chargers voided contents when the target could not accept them](https://github.com/LIUKRAST/Repackaged/issues/18)
 - Promise icon and amount of fluid and energy gauges (energy promises showed mB)
-- Z-fighting between packages stacked on a Package Shelf
 
 Features
 - [Create Stock Bridge: fluids and energy (with Applied Flux) stored in AE2 can be ordered through a fluid packager or battery charger placed against the bridge](https://github.com/LIUKRAST/Repackaged/issues/19)
