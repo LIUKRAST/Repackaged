@@ -46,9 +46,9 @@ public class Repackaged {
         RepackagedStockInventoryTypes.register(eventBus);
         eventBus.register(this);
         RepackagedPackageStyles.init();
-        RepackagedCreativeModeTabs.init(eventBus);
-        RepackagedPanels.init(eventBus);
-        RepackagedArmInteractionPointTypes.init(eventBus);
+        RepackagedCreativeModeTabs.register(eventBus);
+        RepackagedPanels.register(eventBus);
+        RepackagedArmInteractionPointTypes.register(eventBus);
 
         container.registerConfig(ModConfig.Type.SERVER, RepackagedConfig.Server.SPEC);
 

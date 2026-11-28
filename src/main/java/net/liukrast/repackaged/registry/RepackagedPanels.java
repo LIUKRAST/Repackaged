@@ -16,7 +16,7 @@ public class RepackagedPanels {
     public static final DeferredHolder<PanelType<?>, PanelType<FluidPanelBehaviour>> FLUID = REGISTER.register("fluid", () -> new PanelType<>(FluidPanelBehaviour::new, FluidPanelBehaviour.class));
     public static final DeferredHolder<PanelType<?>, PanelType<EnergyPanelBehaviour>> ENERGY = REGISTER.register("energy", () -> new PanelType<>(EnergyPanelBehaviour::new, EnergyPanelBehaviour.class));
 
-    public static void init(IEventBus eventBus) {
+    public static void register(IEventBus eventBus) {
         REGISTER.register(eventBus);
     }
 }
