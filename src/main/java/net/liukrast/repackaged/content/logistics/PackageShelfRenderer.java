@@ -79,7 +79,7 @@ public class PackageShelfRenderer extends SmartBlockEntityRenderer<PackageShelfB
         var item = be.heldBox.getItem();
         ms.pushPose();
         if(item instanceof PackageItem pi)
-            ms.translate(0, pi.style.height()/16f + 1/256f, 0);
+            ms.translate(0, pi.style.height()/16f, 0);
         ms.translate(.5f, .5f, .5f);
         ms.translate(0, 7 / 16f, 0);
 
@@ -91,7 +91,7 @@ public class PackageShelfRenderer extends SmartBlockEntityRenderer<PackageShelfB
             Minecraft.getInstance()
                     .getItemRenderer()
                     .renderStatic(null, stack, ItemDisplayContext.FIXED, false, ms, buffer, be.getLevel(), light, overlay, 0);
-            ms.translate(0, pi.style.height() / 32f + 1/512f, 0);
+            ms.translate(0, pi.style.height() / 32f, 0);
         }
         ms.popPose();
     }
