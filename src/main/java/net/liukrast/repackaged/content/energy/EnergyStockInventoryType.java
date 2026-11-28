@@ -10,7 +10,7 @@ import net.liukrast.deployer.lib.logistics.packager.StockInventoryType;
 import net.liukrast.deployer.lib.logistics.packagerLink.GenericRequestPromise;
 import net.liukrast.deployer.lib.logistics.stockTicker.GenericOrderContained;
 import net.liukrast.repackaged.RepackagedConfig;
-import net.liukrast.repackaged.registry.RepackagedDataComponents;
+import net.liukrast.repackaged.registry.RepackagedDataComponentTypes;
 import net.liukrast.repackaged.registry.RepackagedItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
@@ -206,14 +206,14 @@ public class EnergyStockInventoryType extends StockInventoryType<Energy, EnergyS
 
         @Override
         public DataComponentType<? super GenericPackageOrderData<EnergyStack>> getComponent() {
-            return RepackagedDataComponents.BATTERY_ORDER_DATA.get();
+            return RepackagedDataComponentTypes.BATTERY_ORDER_DATA.get();
         }
     };
 
     private static final IPackageHandler<Energy, EnergyStack, IEnergyStorage> PACKAGE_HANDLER = new IPackageHandler<>() {
         @Override
         public void setBoxContent(ItemStack stack, IEnergyStorage inventory) {
-            stack.set(RepackagedDataComponents.BATTERY_CONTENTS, inventory.getEnergyStored());
+            stack.set(RepackagedDataComponentTypes.BATTERY_CONTENTS, inventory.getEnergyStored());
         }
 
         private static final Random STYLE_PICKER = new Random();
@@ -232,12 +232,12 @@ public class EnergyStockInventoryType extends StockInventoryType<Energy, EnergyS
 
         @Override
         public DataComponentType<GenericPackageOrderData<EnergyStack>> packageOrderData() {
-            return RepackagedDataComponents.BATTERY_ORDER_DATA.get();
+            return RepackagedDataComponentTypes.BATTERY_ORDER_DATA.get();
         }
 
         @Override
         public DataComponentType<GenericOrderContained<EnergyStack>> packageOrderContext() {
-            return RepackagedDataComponents.BATTERY_ORDER_CONTEXT.get();
+            return RepackagedDataComponentTypes.BATTERY_ORDER_CONTEXT.get();
         }
 
         @Override

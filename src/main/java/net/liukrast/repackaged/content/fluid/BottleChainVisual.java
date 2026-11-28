@@ -13,7 +13,7 @@ import dev.engine_room.flywheel.lib.visual.util.SmartRecycler;
 import net.liukrast.deployer.lib.helper.VisualHelpers;
 import net.liukrast.deployer.lib.helper.client.PackageVisualExtension;
 import net.liukrast.repackaged.RepackagedConfig;
-import net.liukrast.repackaged.registry.RepackagedDataComponents;
+import net.liukrast.repackaged.registry.RepackagedDataComponentTypes;
 import net.liukrast.repackaged.registry.RepackagedItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -47,7 +47,7 @@ public class BottleChainVisual implements PackageVisualExtension.ChainConveyor {
     }
 
     public FluidStack getFluidStack(ItemStack stack) {
-        return stack.getOrDefault(RepackagedDataComponents.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY).copy();
+        return stack.getOrDefault(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY).copy();
     }
 
     @Override

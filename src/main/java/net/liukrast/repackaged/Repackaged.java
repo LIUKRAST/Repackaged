@@ -41,12 +41,12 @@ public class Repackaged {
     public Repackaged(IEventBus eventBus, ModContainer container) {
         RepackagedBlockEntityTypes.register(eventBus);
         RepackagedBlocks.register(eventBus);
-        RepackagedDataComponents.register(eventBus);
+        RepackagedDataComponentTypes.register(eventBus);
         RepackagedItems.register(eventBus);
         RepackagedStockInventoryTypes.register(eventBus);
         eventBus.register(this);
         RepackagedPackageStyles.init();
-        RepackagedCreativeTabs.init(eventBus);
+        RepackagedCreativeModeTabs.init(eventBus);
         RepackagedPanels.init(eventBus);
         RepackagedArmInteractionPointTypes.init(eventBus);
 
@@ -91,7 +91,7 @@ public class Repackaged {
 
         event.registerItem(
                 Capabilities.EnergyStorage.ITEM,
-                (stack, $) -> new ComponentEnergyStorage(stack, RepackagedDataComponents.BATTERY_CONTENTS.get(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt()),
+                (stack, $) -> new ComponentEnergyStorage(stack, RepackagedDataComponentTypes.BATTERY_CONTENTS.get(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt()),
                 Stream.concat(RepackagedItems.RARE_BATTERIES.stream(), RepackagedItems.STANDARD_BATTERIES.stream()).toArray(DeferredItem[]::new)
         );
 

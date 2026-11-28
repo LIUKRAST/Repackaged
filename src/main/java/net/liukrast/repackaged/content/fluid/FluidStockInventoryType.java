@@ -11,7 +11,7 @@ import net.liukrast.deployer.lib.logistics.packagerLink.GenericRequestPromise;
 import net.liukrast.deployer.lib.logistics.stockTicker.GenericOrderContained;
 import net.liukrast.repackaged.RepackagedConfig;
 import net.liukrast.repackaged.content.UnwrappablePackageItem;
-import net.liukrast.repackaged.registry.RepackagedDataComponents;
+import net.liukrast.repackaged.registry.RepackagedDataComponentTypes;
 import net.liukrast.repackaged.registry.RepackagedItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
@@ -171,14 +171,14 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
 
         @Override
         public DataComponentType<? super GenericPackageOrderData<FluidStack>> getComponent() {
-            return RepackagedDataComponents.BOTTLE_ORDER_DATA.get();
+            return RepackagedDataComponentTypes.BOTTLE_ORDER_DATA.get();
         }
     };
 
     private static final IPackageHandler<Fluid, FluidStack, IFluidHandler> PACKAGE_HANDLER = new IPackageHandler<>() {
         @Override
         public void setBoxContent(ItemStack stack, IFluidHandler inventory) {
-            stack.set(RepackagedDataComponents.BOTTLE_CONTENTS, SimpleFluidContent.copyOf(inventory.getFluidInTank(0)));
+            stack.set(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.copyOf(inventory.getFluidInTank(0)));
         }
 
         private static final Random STYLE_PICKER = new Random();
@@ -193,19 +193,19 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
         @Override
         public IFluidHandler getContents(ItemStack box) {
             FluidTank newInv = new FluidTank(RepackagedConfig.Server.BOTTLE_CAPACITY.getAsInt());
-            SimpleFluidContent contents = box.getOrDefault(RepackagedDataComponents.BOTTLE_CONTENTS.get(), SimpleFluidContent.EMPTY);
+            SimpleFluidContent contents = box.getOrDefault(RepackagedDataComponentTypes.BOTTLE_CONTENTS.get(), SimpleFluidContent.EMPTY);
             newInv.fill(contents.copy(), IFluidHandler.FluidAction.EXECUTE);
             return newInv;
         }
 
         @Override
         public DataComponentType<GenericPackageOrderData<FluidStack>> packageOrderData() {
-            return RepackagedDataComponents.BOTTLE_ORDER_DATA.get();
+            return RepackagedDataComponentTypes.BOTTLE_ORDER_DATA.get();
         }
 
         @Override
         public DataComponentType<GenericOrderContained<FluidStack>> packageOrderContext() {
-            return RepackagedDataComponents.BOTTLE_ORDER_CONTEXT.get();
+            return RepackagedDataComponentTypes.BOTTLE_ORDER_CONTEXT.get();
         }
 
         @Override

@@ -8,7 +8,7 @@ import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.liukrast.deployer.lib.helper.ponder.Ponder;
-import net.liukrast.repackaged.registry.RepackagedDataComponents;
+import net.liukrast.repackaged.registry.RepackagedDataComponentTypes;
 import net.liukrast.repackaged.registry.RepackagedStockInventoryTypes;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -38,7 +38,7 @@ public class StackedPackagersPonder implements Ponder {
         scene.idle(20);
 
         ItemStack bottle = RepackagedStockInventoryTypes.FLUID.get().packageHandler().getRandomBox();
-        bottle.set(RepackagedDataComponents.BOTTLE_CONTENTS, SimpleFluidContent.copyOf(stack));
+        bottle.set(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.copyOf(stack));
         scene.overlay()
                 .showControls(util.vector()
                         .of(3.5, 4, 2.5), Pointing.DOWN, 40)

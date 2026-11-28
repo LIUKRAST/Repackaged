@@ -12,7 +12,7 @@ import dev.engine_room.flywheel.lib.instance.TransformedInstance;
 import net.liukrast.deployer.lib.helper.VisualHelpers;
 import net.liukrast.deployer.lib.helper.client.PackageVisualExtension;
 import net.liukrast.repackaged.RepackagedConfig;
-import net.liukrast.repackaged.registry.RepackagedDataComponents;
+import net.liukrast.repackaged.registry.RepackagedDataComponentTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -45,7 +45,7 @@ public class BottleVisual implements PackageVisualExtension.Entity {
     }
 
     public FluidStack getFluidStack(ItemStack stack) {
-        return stack.getOrDefault(RepackagedDataComponents.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY).copy();
+        return stack.getOrDefault(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY).copy();
     }
 
     @Override

@@ -55,7 +55,7 @@ public class RepackagedClient {
         ClientRegisterHelpers.registerPackageVisual4Entity(BottleVisual::new,
                 box -> {
                     if(RepackagedItems.STANDARD_BOTTLES.stream().noneMatch(def -> box.box.is(def.get()))) return false;
-                    var fluid = box.box.getOrDefault(RepackagedDataComponents.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY);
+                    var fluid = box.box.getOrDefault(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY);
                     return !fluid.isEmpty();
                 });
         ClientRegisterHelpers.registerStockKeeperTab(FluidTabScreen::new);

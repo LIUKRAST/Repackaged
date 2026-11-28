@@ -8,8 +8,8 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-public class RepackagedCreativeTabs {
-    private RepackagedCreativeTabs() {}
+public class RepackagedCreativeModeTabs {
+    private RepackagedCreativeModeTabs() {}
 
     private static final DeferredRegister<CreativeModeTab> REGISTER = DeferredRegister.create(BuiltInRegistries.CREATIVE_MODE_TAB, Repackaged.CONSTANTS.getModId());
 

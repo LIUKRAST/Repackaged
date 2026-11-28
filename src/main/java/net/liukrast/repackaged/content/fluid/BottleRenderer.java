@@ -7,7 +7,7 @@ import com.simibubi.create.foundation.item.render.PartialItemModelRenderer;
 import net.createmod.catnip.platform.NeoForgeCatnipServices;
 import net.liukrast.deployer.lib.logistics.packager.GenericPackageItem;
 import net.liukrast.repackaged.RepackagedConfig;
-import net.liukrast.repackaged.registry.RepackagedDataComponents;
+import net.liukrast.repackaged.registry.RepackagedDataComponentTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +24,7 @@ public class BottleRenderer extends CustomRenderedItemModelRenderer {
 
     public static void render(ItemStack stack, PoseStack ms, MultiBufferSource buffer, int light) {
         if(!(stack.getItem() instanceof GenericPackageItem gpi)) return;
-        FluidStack fs = stack.getOrDefault(RepackagedDataComponents.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY).copy();
+        FluidStack fs = stack.getOrDefault(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY).copy();
         if(fs.isEmpty()) return;
         float w = gpi.style.width()/16f;
         float h = gpi.style.height()/16f * fs.getAmount()/ (float)RepackagedConfig.Server.BOTTLE_CAPACITY.getAsInt();

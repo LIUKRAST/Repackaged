@@ -43,7 +43,7 @@ public class PackageShelfPonder implements Ponder {
 
         ItemStack bottle = RepackagedStockInventoryTypes.FLUID.get().packageHandler().getRandomBox();
         ItemStack box = PackageStyles.getDefaultBox();
-        //bottle.set(RepackagedDataComponents.BOTTLE_CONTENTS, SimpleFluidContent.copyOf(stack));
+        //bottle.set(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.copyOf(stack));
         scene.overlay()
                 .showControls(util.grid().at(2,1,3).getBottomCenter(), Pointing.DOWN, 20)
                 .withItem(bottle);
