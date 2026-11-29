@@ -44,7 +44,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
     private final IEnergyStorage externalInput = new IEnergyStorage() {
         @Override
         public int receiveEnergy(int toReceive, boolean simulate) {
-            return canReceive() ? buffer.receiveEnergy(toReceive, simulate) : 0;
+            return buffer.receiveEnergy(toReceive, simulate);
         }
 
         @Override
@@ -69,7 +69,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
 
         @Override
         public boolean canReceive() {
-            return !usesExternalStorage();
+            return true;
         }
     };
 
@@ -87,7 +87,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
                 .style(ChatFormatting.AQUA)
                 .forGoggles(tooltip, 1);
 
-        if (!usesExternalStorage()) {
+        if (buffer.getEnergyStored() > 0) {
             Repackaged.CONSTANTS
                     .translate("gui.battery_charger.buffer")
                     .style(ChatFormatting.GRAY)
@@ -130,10 +130,6 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
 
     public IEnergyStorage getExternalInput() {
         return externalInput;
-    }
-
-    public boolean usesExternalStorage() {
-        return targetInventory instanceof EnergyManipulationBehaviour behaviour && behaviour.hasExternalInventory();
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
@@ -362,7 +358,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
         int toExtract = requestedAmountQueue.getFirst();
         int extracted = targetInv.extractEnergy(toExtract, false);
         batteryStorage.receiveEnergy(extracted, false);
-        playChargeEffect();
+        if(extracted > 0) playChargeEffect();
         requestedAmountQueue.set(0, toExtract - extracted);
         if(requestedAmountQueue.getFirst() == 0) {
             requestedAmountQueue.removeFirst();
@@ -385,7 +381,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
         int toExtract = batteryStorage.getMaxEnergyStored() - batteryStorage.getEnergyStored();
         int extracted = targetInv.extractEnergy(toExtract, false);
         batteryStorage.receiveEnergy(extracted, false);
-        playChargeEffect();
+        if(extracted > 0) playChargeEffect();
 
         if(batteryStorage.getEnergyStored() == batteryStorage.getMaxEnergyStored() || extracted == 0) {
             isCharging = false;

@@ -30,10 +30,6 @@ public class EnergyManipulationBehaviour extends CapManipulationBehaviourBase<IE
         return this;
     }
 
-    public boolean hasExternalInventory() {
-        return super.getInventory() != null;
-    }
-
     @Override
     public boolean hasInventory() {
         return getInventory() != null;
@@ -42,9 +38,10 @@ public class EnergyManipulationBehaviour extends CapManipulationBehaviourBase<IE
     @Override
     public @Nullable IEnergyStorage getInventory() {
         IEnergyStorage external = super.getInventory();
-        if (external != null || fallback == null)
+        if (fallback == null)
             return external;
-        return fallback.get();
+        IEnergyStorage buffer = fallback.get();
+        return external == null ? buffer : new CombinedEnergyStorage(external, buffer);
     }
 
     @Override
