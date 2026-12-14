@@ -1,5 +1,6 @@
 package net.liukrast.repackaged;
 
+import net.minecraft.core.registries.Registries;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 import net.createmod.ponder.api.registration.PonderPlugin;
@@ -26,14 +27,14 @@ public class RepackagedPonderPlugin implements PonderPlugin {
     public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         var HELPER = SmartPonderRegistrationHelper.of(helper.withKeyFunction(BuiltInRegistries.ITEM::getKey));
         var stacked = new StackedPackagersPonder();
-        HELPER.forComponents(RepackagedBlocks.BATTERY_CHARGER.asItem())
+        HELPER.forComponents(RepackagedBlocks.BATTERY_CHARGER.get().asItem())
                 .addPonder(new BatteryChargerPonder())
                 .addPonder(stacked);
-        HELPER.forComponents(RepackagedBlocks.FLUID_PACKAGER.asItem(), AllBlocks.PACKAGER.asItem())
+        HELPER.forComponents(RepackagedBlocks.FLUID_PACKAGER.get().asItem(), AllBlocks.PACKAGER.get().asItem())
                 .addPonder(stacked);
-        HELPER.forComponents(RepackagedBlocks.PACKAGE_SHELF.asItem())
+        HELPER.forComponents(RepackagedBlocks.PACKAGE_SHELF.get().asItem())
                 .addPonder(new PackageShelfPonder());
-        HELPER.forComponents(RepackagedBlocks.PACKAGER_CONNECTOR.asItem())
+        HELPER.forComponents(RepackagedBlocks.PACKAGER_CONNECTOR.get().asItem())
                 .addPonder(new PackagerConnectorPonder());
 
     }
@@ -43,8 +44,8 @@ public class RepackagedPonderPlugin implements PonderPlugin {
         var HELPER = helper.withKeyFunction(BuiltInRegistries.ITEM::getKey);
 
         HELPER.addToTag(AllCreatePonderTags.HIGH_LOGISTICS)
-                .add(RepackagedBlocks.BATTERY_CHARGER.asItem())
-                .add(RepackagedBlocks.PACKAGE_SHELF.asItem())
-                .add(RepackagedBlocks.PACKAGER_CONNECTOR.asItem());
+                .add(RepackagedBlocks.BATTERY_CHARGER.get().asItem())
+                .add(RepackagedBlocks.PACKAGE_SHELF.get().asItem())
+                .add(RepackagedBlocks.PACKAGER_CONNECTOR.get().asItem());
     }
 }

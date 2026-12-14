@@ -18,7 +18,7 @@
     " a "
   ],
   "result": {
-    "count": 1,
-    "id": "repackaged:packager_connector"
-  }
+    "item": "repackaged:packager_connector"
+  },
+  "show_notification": true
 }

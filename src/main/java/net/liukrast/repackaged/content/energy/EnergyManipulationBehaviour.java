@@ -4,9 +4,9 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.inventory.CapManipulationBehaviourBase;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
@@ -45,8 +45,8 @@ public class EnergyManipulationBehaviour extends CapManipulationBehaviourBase<IE
     }
 
     @Override
-    protected BlockCapability<IEnergyStorage, Direction> capability() {
-        return Capabilities.EnergyStorage.BLOCK;
+    protected Capability<IEnergyStorage> capability() {
+        return ForgeCapabilities.ENERGY;
     }
 
     @Override

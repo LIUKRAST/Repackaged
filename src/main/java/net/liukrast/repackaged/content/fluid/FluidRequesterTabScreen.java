@@ -12,7 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -23,11 +23,11 @@ public class FluidRequesterTabScreen extends RequesterTabScreen<FluidStack> {
 
     private List<FluidGhostSlot> slots;
     public FluidRequesterTabScreen(RedstoneRequesterMenu container, StockInventoryType<?, FluidStack, ?> type, GenericOrderContained<FluidStack> data) {
-        super(container, RepackagedItems.STANDARD_BOTTLES.getFirst().asItem(), type, data);
+        super(container, RepackagedItems.STANDARD_BOTTLES.get(0).get().asItem(), type, data);
     }
 
     @Override
-    public void renderBackground(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(@NotNull GuiGraphics graphics) {
         graphics.blit(TEXTURE, -2, 3, 16, 48, 224, 48);
     }
 
@@ -53,8 +53,8 @@ public class FluidRequesterTabScreen extends RequesterTabScreen<FluidStack> {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        boolean sup = super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
+        boolean sup = super.mouseScrolled(mouseX, mouseY, scrollY);
         orderData = type
                 .valueHandler()
                 .createContained(slots.stream().map(FluidGhostSlot::getGhostStack).toList());

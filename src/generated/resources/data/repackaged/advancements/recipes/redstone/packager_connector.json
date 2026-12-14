@@ -1,17 +1,13 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "repackaged:module_enabled",
-      "module": "energy"
-    }
-  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_brass_ingot": {
+    "has_cardboard": {
       "conditions": {
         "items": [
           {
-            "items": "create:brass_ingot"
+            "items": [
+              "create:cardboard"
+            ]
           }
         ]
       },
@@ -19,20 +15,21 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "repackaged:battery_charger"
+        "recipe": "repackaged:packager_connector"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_the_recipe",
-      "has_brass_ingot"
+      "has_cardboard",
+      "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "repackaged:battery_charger"
+      "repackaged:packager_connector"
     ]
-  }
+  },
+  "sends_telemetry_event": false
 }

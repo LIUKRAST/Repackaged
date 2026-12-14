@@ -1,5 +1,6 @@
 package net.liukrast.repackaged.content.module;
 
+import net.minecraftforge.registries.RegistryObject;
 import com.mojang.serialization.Codec;
 import net.liukrast.repackaged.RepackagedConfig;
 import net.liukrast.repackaged.registry.RepackagedBlocks;
@@ -7,7 +8,7 @@ import net.liukrast.repackaged.registry.RepackagedItems;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -22,25 +23,25 @@ public enum RepackagedModule implements StringRepresentable {
     public static final Codec<RepackagedModule> CODEC = StringRepresentable.fromEnum(RepackagedModule::values);
 
     private final String name;
-    private final Supplier<ModConfigSpec.BooleanValue> config;
+    private final Supplier<ForgeConfigSpec.BooleanValue> config;
 
-    RepackagedModule(String name, Supplier<ModConfigSpec.BooleanValue> config) {
+    RepackagedModule(String name, Supplier<ForgeConfigSpec.BooleanValue> config) {
         this.name = name;
         this.config = config;
     }
 
     public boolean isEnabled() {
-        return config.get().getAsBoolean();
+        return config.get().get();
     }
 
     public Stream<? extends ItemLike> items() {
         return switch (this) {
-            case FLUID -> Stream.concat(
-                    Stream.of(RepackagedBlocks.FLUID_PACKAGER, RepackagedItems.FLUID_GAUGE),
-                    RepackagedItems.bottleStream());
-            case ENERGY -> Stream.concat(
-                    Stream.of(RepackagedBlocks.BATTERY_CHARGER, RepackagedItems.ENERGY_GAUGE),
-                    Stream.concat(RepackagedItems.STANDARD_BATTERIES.stream(), RepackagedItems.RARE_BATTERIES.stream()));
+            case FLUID -> Stream.<ItemLike>concat(
+                    Stream.of(RepackagedBlocks.FLUID_PACKAGER.get(), RepackagedItems.FLUID_GAUGE.get()),
+                    RepackagedItems.bottleStream().map(RegistryObject::get));
+            case ENERGY -> Stream.<ItemLike>concat(
+                    Stream.of(RepackagedBlocks.BATTERY_CHARGER.get(), RepackagedItems.ENERGY_GAUGE.get()),
+                    Stream.concat(RepackagedItems.STANDARD_BATTERIES.stream(), RepackagedItems.RARE_BATTERIES.stream()).map(RegistryObject::get));
         };
     }
 

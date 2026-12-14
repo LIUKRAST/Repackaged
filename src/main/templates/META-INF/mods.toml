@@ -11,47 +11,40 @@ logoFile="${mod_id}.png"
 credits="${mod_credits}"
 authors = "${mod_authors}"
 description = '''${mod_description}'''
-[[mixins]]
-config = "${mod_id}.mixins.json"
-
 [[dependencies."${mod_id}"]]
-    modId="neoforge"
-    type="required"
-    versionRange="${neo_version_range}"
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
     ordering="NONE"
     side="BOTH"
 [[dependencies."${mod_id}"]]
     modId="minecraft"
-    type="required"
+    mandatory=true
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
 [[dependencies."${mod_id}"]]
     modId="create"
-    type="required"
+    mandatory=true
     versionRange="${create_version_range}"
     ordering="NONE"
     side="BOTH"
 [[dependencies."${mod_id}"]]
     modId="deployer"
-    type="required"
+    mandatory=true
     versionRange="${deployer_version_range}"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies."${mod_id}"]]
     modId="constants_manager"
-    type="required"
-    versionRange="[1.0.0,2.0.0)"
+    mandatory=true
+    versionRange="[1.1.0,2.0.0)"
     ordering="NONE"
     side="BOTH"
 [[dependencies."${mod_id}"]]
     modId="compat_manager"
-    type="required"
-    versionRange="[1.0.9,2.0.0)"
+    mandatory=true
+    versionRange="[1.0.10,2.0.0)"
     ordering="AFTER"
     side="BOTH"
-[[dependencies."${mod_id}"]]
-    modId="create_factory_logistics"
-    type="incompatible"
-    reason="Repackaged does not support Create Factory Logistics yet: support is planned. Deployer and Extra Gauges work with it. Learn more at https://github.com/LIUKRAST/Deployer/blob/master/fl.md"

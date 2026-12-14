@@ -19,9 +19,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.minecraftforge.fluids.FluidStack;
 
 public class BottleChainVisual implements PackageVisualExtension.ChainConveyor {
     private final SmartRecycler<Key, FluidInstance> stream;
@@ -47,7 +46,7 @@ public class BottleChainVisual implements PackageVisualExtension.ChainConveyor {
     }
 
     public FluidStack getFluidStack(ItemStack stack) {
-        return stack.getOrDefault(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY).copy();
+        return RepackagedDataComponentTypes.BOTTLE_CONTENTS.getOrDefault(stack, FluidStack.EMPTY).copy();
     }
 
     @Override
@@ -69,7 +68,7 @@ public class BottleChainVisual implements PackageVisualExtension.ChainConveyor {
         stream.vScale = -(texture.getV1() - texture.getV0());
         stream.v0 = texture.getV0() + (texture.getV1() - texture.getV0());
 
-        stream.progress = packageItem.style.height()/16f * ((float)fs.getAmount())/RepackagedConfig.Server.BOTTLE_CAPACITY.getAsInt();
+        stream.progress = packageItem.style.height()/16f * ((float)fs.getAmount())/RepackagedConfig.Server.BOTTLE_CAPACITY.get();
         stream.colorArgb(clientFluid.getTintColor(fs));
         buffers[0] = stream;
 

@@ -1,6 +1,5 @@
 package net.liukrast.repackaged.content.logistics;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import net.liukrast.repackaged.registry.RepackagedBlockEntityTypes;
@@ -56,8 +55,6 @@ public class PackagerConnectorBlock extends DirectionalBlock implements IBE<Pack
                 .toList();
     }
 
-    public static final MapCodec<PackagerConnectorBlock> CODEC = simpleCodec(PackagerConnectorBlock::new);
-
     public PackagerConnectorBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState()
@@ -75,12 +72,12 @@ public class PackagerConnectorBlock extends DirectionalBlock implements IBE<Pack
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         IBE.onRemove(state, level, pos, newState);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return switch (state.getValue(FACING)) {
             case NORTH -> box(3,3,14, 13, 13, 16);
             case SOUTH -> box(3,3,0, 13, 13, 2);
@@ -117,8 +114,8 @@ public class PackagerConnectorBlock extends DirectionalBlock implements IBE<Pack
             return InteractionResult.PASS;
 
         Direction result;
-        if(current.getAxis().isVertical()) result = cycle.getFirst();
-        else if(current == cycle.getLast()) result = Direction.DOWN;
+        if(current.getAxis().isVertical()) result = cycle.get(0);
+        else if(current == cycle.get(cycle.size() - 1)) result = Direction.DOWN;
         else result = cycle.get(cycle.indexOf(current)+1);
 
         IWrenchable.playRotateSound(level, pos);
@@ -138,13 +135,13 @@ public class PackagerConnectorBlock extends DirectionalBlock implements IBE<Pack
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         var dir = state.getValue(FACING).getOpposite();
         return level.getBlockState(pos.relative(dir)).isFaceSturdy(level, pos, dir.getOpposite());
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if(!canSurvive(state, level, pos))
             return Blocks.AIR.defaultBlockState();
         Direction facing = state.getValue(FACING);
@@ -211,12 +208,7 @@ public class PackagerConnectorBlock extends DirectionalBlock implements IBE<Pack
     }
 
     @Override
-    protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType pathComputationType) {
         return false;
-    }
-
-    @Override
-    protected MapCodec<? extends DirectionalBlock> codec() {
-        return CODEC;
     }
 }

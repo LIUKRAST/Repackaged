@@ -8,7 +8,7 @@ import net.liukrast.repackaged.registry.RepackagedBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -64,7 +64,8 @@ public class PackagerConnectorBlockEntity extends SmartBlockEntity {
     public @Nullable PackagerItemHandler getTargetContainer() {
         assert level != null;
         var direction = getBlockState().getValue(PackagerConnectorBlock.FACING).getOpposite();
-        var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, getBlockPos().relative(direction), direction.getOpposite());
+        var targetBE = level.getBlockEntity(getBlockPos().relative(direction));
+        var handler = targetBE == null ? null : targetBE.getCapability(ForgeCapabilities.ITEM_HANDLER, direction.getOpposite()).resolve().orElse(null);
         if(!(handler instanceof PackagerItemHandler packageHandler))
             return null;
         return packageHandler;

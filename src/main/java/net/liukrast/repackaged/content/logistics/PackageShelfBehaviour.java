@@ -23,8 +23,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,12 +45,12 @@ public class PackageShelfBehaviour {
         if(player.isShiftKeyDown())
             return;
 
-        if(!state.is(RepackagedBlocks.PACKAGE_SHELF))
+        if(!state.is(RepackagedBlocks.PACKAGE_SHELF.get()))
             return;
 
         var state1 = world.getBlockState(y < 0.5 ? pos.below() : pos.above());
 
-        if(!state1.is(RepackagedBlocks.PACKAGE_SHELF)) return;
+        if(!state1.is(RepackagedBlocks.PACKAGE_SHELF.get())) return;
         boolean connect;
         if(state.getValue(PackageShelfBlock.TYPE) != PackageShelfBlock.Type.MIDDLE) {
             var tt = state1.getValue(PackageShelfBlock.TYPE);
@@ -70,7 +70,7 @@ public class PackageShelfBehaviour {
         }
 
 
-        if(!state1.is(RepackagedBlocks.PACKAGE_SHELF)) return;
+        if(!state1.is(RepackagedBlocks.PACKAGE_SHELF.get())) return;
 
         if(!AllItems.WRENCH.isIn(heldItem))
             return;

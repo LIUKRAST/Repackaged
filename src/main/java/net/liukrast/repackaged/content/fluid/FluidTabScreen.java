@@ -1,5 +1,6 @@
 package net.liukrast.repackaged.content.fluid;
 
+import net.minecraft.core.registries.Registries;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
@@ -17,7 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -28,14 +29,14 @@ import java.util.Optional;
 public class FluidTabScreen extends StockTabScreen<Fluid, FluidStack> {
     private static final ResourceLocation TEXTURE = Repackaged.CONSTANTS.id("textures/gui/fluid_stock_inventory.png");
     public FluidTabScreen(KeeperSourceContext context) {
-        super(context, RepackagedItems.STANDARD_BOTTLES.getFirst().asItem(), RepackagedStockInventoryTypes.FLUID.get());
+        super(context, RepackagedItems.STANDARD_BOTTLES.get(0).get().asItem(), RepackagedStockInventoryTypes.FLUID.get());
     }
 
     @Override
     public void renderTooltip(@NotNull GuiGraphics graphics, FluidStack fluidStack, int mouseX, int mouseY) {
         List<Component> tooltip = new ArrayList<>();
 
-        tooltip.add(fluidStack.getHoverName().copy()
+        tooltip.add(fluidStack.getDisplayName().copy()
                 .append(Component.literal(" x" + fluidStack.getAmount() + "Mb")
                         .withStyle(ChatFormatting.GRAY)));
 
@@ -51,7 +52,7 @@ public class FluidTabScreen extends StockTabScreen<Fluid, FluidStack> {
 
     private FluidStack getOrderForFluid(FluidStack stack, List<FluidStack> itemsToOrder) {
         for (FluidStack entry : itemsToOrder)
-            if (FluidStack.isSameFluidSameComponents(stack, entry))
+            if (stack.isFluidEqual(entry))
                 return entry;
         return null;
     }
@@ -116,12 +117,12 @@ public class FluidTabScreen extends StockTabScreen<Fluid, FluidStack> {
                     .contains(value);
         } else if (tagSearch) {
             String finalValue = value;
-            return stack.getTags()
+            return stack.getFluid().builtInRegistryHolder().tags()
                     .anyMatch(key -> key.location()
                             .toString()
                             .contains(finalValue));
         }
-        return stack.getHoverName()
+        return stack.getDisplayName()
                 .getString()
                 .toLowerCase(Locale.ROOT)
                 .contains(value)

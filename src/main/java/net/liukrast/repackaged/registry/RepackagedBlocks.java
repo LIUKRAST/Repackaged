@@ -1,5 +1,7 @@
 package net.liukrast.repackaged.registry;
 
+import net.minecraft.world.level.block.Block;
+import net.minecraftforge.registries.ForgeRegistries;
 import com.simibubi.create.foundation.data.SharedProperties;
 import net.liukrast.deployer.lib.logistics.packager.SimplePackagerBlock;
 import net.liukrast.repackaged.Repackaged;
@@ -10,46 +12,46 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.Optional;
 
 public class RepackagedBlocks {
     private RepackagedBlocks() {}
 
-    private static final DeferredRegister.Blocks REGISTER = DeferredRegister.createBlocks(Repackaged.CONSTANTS.getModId());
-    protected static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Repackaged.CONSTANTS.getModId());
+    private static final DeferredRegister<Block> REGISTER = DeferredRegister.create(ForgeRegistries.BLOCKS, Repackaged.CONSTANTS.getModId());
+    protected static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Repackaged.CONSTANTS.getModId());
 
-    public static final DeferredBlock<SimplePackagerBlock> FLUID_PACKAGER = REGISTER.register("fluid_packager", () -> new SimplePackagerBlock(BlockBehaviour.Properties.ofFullCopy(SharedProperties.softMetal())
+    public static final RegistryObject<SimplePackagerBlock> FLUID_PACKAGER = REGISTER.register("fluid_packager", () -> new SimplePackagerBlock(BlockBehaviour.Properties.copy(SharedProperties.softMetal())
             .noOcclusion()
             .isRedstoneConductor(($1, $2, $3) -> false)
             .mapColor(MapColor.TERRACOTTA_ORANGE)
-            .sound(SoundType.COPPER_BULB),
+            .sound(SoundType.COPPER),
             RepackagedBlockEntityTypes.FLUID_PACKAGER::get,
-            Capabilities.FluidHandler.BLOCK,
+            ForgeCapabilities.FLUID_HANDLER,
             Optional.of(RepackagedPartialModels.FLUID_PACKAGER_TRAY)
     ));
-    public static final DeferredBlock<SimplePackagerBlock> BATTERY_CHARGER = REGISTER.register("battery_charger", () -> new SimplePackagerBlock(BlockBehaviour.Properties.ofFullCopy(SharedProperties.softMetal())
+    public static final RegistryObject<SimplePackagerBlock> BATTERY_CHARGER = REGISTER.register("battery_charger", () -> new SimplePackagerBlock(BlockBehaviour.Properties.copy(SharedProperties.softMetal())
             .noOcclusion()
             .isRedstoneConductor(($1, $2, $3) -> false)
             .mapColor(MapColor.TERRACOTTA_YELLOW)
             .sound(SoundType.AMETHYST),
             RepackagedBlockEntityTypes.BATTERY_CHARGER::get,
-            Capabilities.EnergyStorage.BLOCK,
+            ForgeCapabilities.ENERGY,
             Optional.of(RepackagedPartialModels.BATTERY_CHARGER_TRAY)
     ));
 
-    public static final DeferredBlock<PackageShelfBlock> PACKAGE_SHELF = REGISTER.register("package_shelf", () -> new PackageShelfBlock(BlockBehaviour.Properties.ofFullCopy(SharedProperties.softMetal())
+    public static final RegistryObject<PackageShelfBlock> PACKAGE_SHELF = REGISTER.register("package_shelf", () -> new PackageShelfBlock(BlockBehaviour.Properties.copy(SharedProperties.softMetal())
             .noOcclusion()
             .isRedstoneConductor(($1, $2, $3) -> false)
             .mapColor(MapColor.TERRACOTTA_BLUE)
             .sound(SoundType.NETHERITE_BLOCK)
     ));
 
-    public static final DeferredBlock<PackagerConnectorBlock> PACKAGER_CONNECTOR = REGISTER.register("packager_connector", () -> new PackagerConnectorBlock(BlockBehaviour.Properties.ofFullCopy(SharedProperties.softMetal())
+    public static final RegistryObject<PackagerConnectorBlock> PACKAGER_CONNECTOR = REGISTER.register("packager_connector", () -> new PackagerConnectorBlock(BlockBehaviour.Properties.copy(SharedProperties.softMetal())
             .noOcclusion()
             .isRedstoneConductor(($1, $2, $3) -> false)
             .mapColor(MapColor.TERRACOTTA_BLUE)

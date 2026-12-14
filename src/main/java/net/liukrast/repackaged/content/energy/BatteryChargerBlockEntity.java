@@ -17,7 +17,6 @@ import net.liukrast.repackaged.registry.RepackagedBlockEntityTypes;
 import net.liukrast.repackaged.registry.RepackagedStockInventoryTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntTag;
@@ -28,8 +27,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -100,7 +99,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
                     .forGoggles(tooltip, 1);
         }
 
-        IEnergyStorage batteryStorage = getRenderedBox().getCapability(Capabilities.EnergyStorage.ITEM);
+        IEnergyStorage batteryStorage = getRenderedBox().getCapability(ForgeCapabilities.ENERGY).resolve().orElse(null);
         if (batteryStorage == null)
             return true;
         Repackaged.CONSTANTS
@@ -155,8 +154,8 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
     }
 
     @Override
-    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(compound, registries, clientPacket);
+    protected void read(CompoundTag compound, boolean clientPacket) {
+        super.read(compound, clientPacket);
         isCharging = compound.getBoolean("IsCharging");
         requestedAmountQueue.clear();
         for(var tag : compound.getList("QueueAmounts", CompoundTag.TAG_INT)) {
@@ -169,8 +168,8 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
     }
 
     @Override
-    protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(compound, registries, clientPacket);
+    protected void write(CompoundTag compound, boolean clientPacket) {
+        super.write(compound, clientPacket);
         compound.putBoolean("IsCharging", isCharging);
         ListTag listTag = new ListTag();
         for(var v : requestedAmountQueue) {
@@ -255,7 +254,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
             return;
         ItemStack created = getStockType().packageHandler().getRandomBox();
 
-        var battery = created.getCapability(Capabilities.EnergyStorage.ITEM);
+        var battery = created.getCapability(ForgeCapabilities.ENERGY).resolve().orElse(null);
         if(battery == null || targetInv.extractEnergy(battery.getMaxEnergyStored(), true) == 0)
             return;
 
@@ -285,12 +284,12 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
         if(queuedRequests.isEmpty())
             return;
         ItemStack created = getStockType().packageHandler().getRandomBox();
-        IEnergyStorage batteryStorage = created.getCapability(Capabilities.EnergyStorage.ITEM);
+        IEnergyStorage batteryStorage = created.getCapability(ForgeCapabilities.ENERGY).resolve().orElse(null);
         if (batteryStorage == null)
             return;
 
         // 2. Load the current first request
-        GenericPackagingRequest<EnergyStack> request = queuedRequests.getFirst();
+        GenericPackagingRequest<EnergyStack> request = queuedRequests.get(0);
         if (request == null || request.isEmpty()) return;
 
         // 3. Calculate the amount this box can and will export
@@ -323,13 +322,13 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
                 finalPackageAtLink,
                 request.context()
         );
-        created.set(DeployerDataComponents.ORDER_STOCK_TYPE_DATA, new OrderStockTypeData(index, isFinal));
+        DeployerDataComponents.ORDER_STOCK_TYPE_DATA.set(created, new OrderStockTypeData(index, isFinal));
 
         // 6. Decrement request, we fulfilled it
         requestedAmountQueue.add(thisBoxAmount);
         request.subtract(thisBoxAmount);
         if(request.isEmpty())
-            queuedRequests.removeFirst();
+            queuedRequests.remove(0);
 
         // 7. Setting the package in the queue
         if(!heldBox.isEmpty()) {
@@ -349,19 +348,19 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
         IEnergyStorage targetInv = targetInventory.getInventory();
         if (targetInv == null || !targetInv.canExtract() || targetInv.getEnergyStored() == 0)
             return;
-        IEnergyStorage batteryStorage = heldBox.getCapability(Capabilities.EnergyStorage.ITEM);
+        IEnergyStorage batteryStorage = heldBox.getCapability(ForgeCapabilities.ENERGY).resolve().orElse(null);
         if (batteryStorage == null) return;
         if(batteryStorage.getEnergyStored() == batteryStorage.getMaxEnergyStored())
             return;
         isCharging = true;
 
-        int toExtract = requestedAmountQueue.getFirst();
+        int toExtract = requestedAmountQueue.get(0);
         int extracted = targetInv.extractEnergy(toExtract, false);
         batteryStorage.receiveEnergy(extracted, false);
         if(extracted > 0) playChargeEffect();
         requestedAmountQueue.set(0, toExtract - extracted);
-        if(requestedAmountQueue.getFirst() == 0) {
-            requestedAmountQueue.removeFirst();
+        if(requestedAmountQueue.get(0) == 0) {
+            requestedAmountQueue.remove(0);
             isCharging = false;
         }
 
@@ -372,7 +371,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
         IEnergyStorage targetInv = targetInventory.getInventory();
         if (targetInv == null || !targetInv.canExtract() || targetInv.getEnergyStored() == 0)
             return;
-        IEnergyStorage batteryStorage = heldBox.getCapability(Capabilities.EnergyStorage.ITEM);
+        IEnergyStorage batteryStorage = heldBox.getCapability(ForgeCapabilities.ENERGY).resolve().orElse(null);
         if (batteryStorage == null) return;
         if(batteryStorage.getEnergyStored() == batteryStorage.getMaxEnergyStored())
             return;
@@ -426,7 +425,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
                     0.05
             );
             level.playSound(null, worldPosition,
-                    SoundEvents.COPPER_BULB_BREAK,
+                    SoundEvents.COPPER_BREAK,
                     SoundSource.BLOCKS,
                     0.5f,
                     1.5f + level.random.nextFloat() * 0.5f
@@ -439,7 +438,7 @@ public class BatteryChargerBlockEntity extends AbstractPackagerBlockEntity<Energ
         if(!previouslyUnwrapped.isEmpty() && previouslyUnwrapped != box)
             return false;
 
-        IEnergyStorage batteryStorage = box.getCapability(Capabilities.EnergyStorage.ITEM);
+        IEnergyStorage batteryStorage = box.getCapability(ForgeCapabilities.ENERGY).resolve().orElse(null);
         if (batteryStorage == null)
             return false;
 

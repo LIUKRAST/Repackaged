@@ -17,9 +17,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.minecraftforge.fluids.FluidStack;
 
 public class BottleVisual implements PackageVisualExtension.Entity {
     private final FluidInstance stream;
@@ -45,13 +44,13 @@ public class BottleVisual implements PackageVisualExtension.Entity {
     }
 
     public FluidStack getFluidStack(ItemStack stack) {
-        return stack.getOrDefault(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY).copy();
+        return RepackagedDataComponentTypes.BOTTLE_CONTENTS.getOrDefault(stack, FluidStack.EMPTY).copy();
     }
 
     @Override
     public void beginFrame(DynamicVisual.Context context, PackageEntity packageEntity) {
         var fs = getFluidStack(packageEntity.box);
-        float progress = height/16f * fs.getAmount()/ (float)RepackagedConfig.Server.BOTTLE_CAPACITY.getAsInt();
+        float progress = height/16f * fs.getAmount()/ (float)RepackagedConfig.Server.BOTTLE_CAPACITY.get();
         float scaleFactor = -0.01f;
 
         stream.vScale = -(texture.getV1() - texture.getV0());

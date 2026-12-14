@@ -1,17 +1,13 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "repackaged:module_enabled",
-      "module": "fluid"
-    }
-  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_fluid_gauge": {
+    "has_packager": {
       "conditions": {
         "items": [
           {
-            "items": "repackaged:fluid_gauge"
+            "items": [
+              "create:packager"
+            ]
           }
         ]
       },
@@ -19,20 +15,21 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "repackaged:fluid_gauge_clear"
+        "recipe": "repackaged:package_shelf"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_the_recipe",
-      "has_fluid_gauge"
+      "has_packager",
+      "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "repackaged:fluid_gauge_clear"
+      "repackaged:package_shelf"
     ]
-  }
+  },
+  "sends_telemetry_event": false
 }

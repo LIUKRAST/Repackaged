@@ -11,7 +11,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -61,10 +60,10 @@ public class PackageShelfBlock extends PackagerBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if(stack.is(RepackagedBlocks.PACKAGE_SHELF.asItem()))
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if(player.getItemInHand(hand).is(RepackagedBlocks.PACKAGE_SHELF.get().asItem()))
+            return InteractionResult.PASS;
+        return super.use(state, level, pos, player, hand, hitResult);
     }
 
     @Override
@@ -96,7 +95,7 @@ public class PackageShelfBlock extends PackagerBlock {
     }
 
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide) {
             Type type = state.getValue(TYPE);
             if (type == Type.TOP) {
@@ -117,7 +116,7 @@ public class PackageShelfBlock extends PackagerBlock {
 
             }
         }
-        return super.playerWillDestroy(level, pos, state, player);
+        super.playerWillDestroy(level, pos, state, player);
     }
 
     @Nullable
@@ -167,14 +166,14 @@ public class PackageShelfBlock extends PackagerBlock {
                 return InteractionResult.SUCCESS;
             } else {
                 //Connect
-                if(!player.isCreative() && !player.getInventory().contains(RepackagedBlocks.PACKAGE_SHELF.toStack())) {
+                if(!player.isCreative() && !player.getInventory().contains(new ItemStack(RepackagedBlocks.PACKAGE_SHELF.get()))) {
                     return InteractionResult.FAIL;
                 } else {
-                    ItemStack required = RepackagedBlocks.PACKAGE_SHELF.toStack();
+                    ItemStack required = new ItemStack(RepackagedBlocks.PACKAGE_SHELF.get());
                     int toConsume = required.getCount();
                     for(int i = 0; i < player.getInventory().getContainerSize() && toConsume > 0; i++) {
                         ItemStack slot = player.getInventory().getItem(i);
-                        if(ItemStack.isSameItemSameComponents(slot, required)) {
+                        if(ItemStack.isSameItemSameTags(slot, required)) {
                             int take = Math.min(toConsume, slot.getCount());
                             slot.shrink(take);
                             toConsume -= take;

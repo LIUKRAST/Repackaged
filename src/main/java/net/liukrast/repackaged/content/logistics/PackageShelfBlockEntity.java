@@ -1,22 +1,21 @@
 package net.liukrast.repackaged.content.logistics;
 
+import net.minecraft.world.phys.AABB;
 import com.simibubi.create.compat.computercraft.events.RepackageEvent;
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.content.logistics.packager.repackager.RepackagerBlockEntity;
-import net.createmod.catnip.codecs.CatnipCodecUtils;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.liukrast.deployer.lib.logistics.packager.GenericPackageItem;
 import net.liukrast.deployer.lib.helper.CreateHelpers;
 import net.liukrast.repackaged.registry.RepackagedBlockEntityTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.items.IItemHandler;
+import net.minecraftforge.items.IItemHandler;
 
 import java.util.List;
 
@@ -29,27 +28,26 @@ public class PackageShelfBlockEntity extends RepackagerBlockEntity {
     }
 
     @Override
-    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(compound, registries, clientPacket);
+    protected void read(CompoundTag compound, boolean clientPacket) {
+        super.read(compound, clientPacket);
         size = compound.getInt("PackageSize");
         if(!clientPacket) return;
         queuedExitingPackages = NBTHelper.readCompoundList(compound.getList("QueuedExitingPackages", Tag.TAG_COMPOUND),
-                c -> CatnipCodecUtils.decode(BigItemStack.CODEC, registries, c)
-                        .orElseThrow());
+                BigItemStack::read);
     }
 
     @Override
-    protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(compound, registries, clientPacket);
+    protected void write(CompoundTag compound, boolean clientPacket) {
+        super.write(compound, clientPacket);
         compound.putInt("PackageSize", size);
         if(!clientPacket) return;
-        compound.put("QueuedExitingPackages", NBTHelper.writeCompoundList(queuedExitingPackages, bis -> {
-            if (CatnipCodecUtils.encode(BigItemStack.CODEC, registries, bis)
-                    .orElse(new CompoundTag()) instanceof CompoundTag ct)
-                return ct;
-            return new CompoundTag();
-        }));
+        compound.put("QueuedExitingPackages", NBTHelper.writeCompoundList(queuedExitingPackages, BigItemStack::write));
     }
+    @Override
+    protected AABB createRenderBoundingBox() {
+        return super.createRenderBoundingBox().expandTowards(0, getSize() - 1, 0);
+    }
+
     public void updateShelfSize() {
         int height = 1;
         BlockPos current = this.worldPosition.above();
@@ -69,11 +67,11 @@ public class PackageShelfBlockEntity extends RepackagerBlockEntity {
     private void dropExcessItems(int toRemove) {
         assert level != null;
         for(int i = 0; i < toRemove; i++) {
-            var bigStack = queuedExitingPackages.getLast();
+            var bigStack = queuedExitingPackages.get(queuedExitingPackages.size() - 1);
             for (int j = 0; j < bigStack.count; j++)
                 Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
                         bigStack.stack.copy());
-            queuedExitingPackages.removeLast();
+            queuedExitingPackages.remove(queuedExitingPackages.size() - 1);
         }
     }
 

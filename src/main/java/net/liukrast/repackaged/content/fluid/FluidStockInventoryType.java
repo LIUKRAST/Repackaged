@@ -1,5 +1,7 @@
 package net.liukrast.repackaged.content.fluid;
 
+import net.liukrast.deployer.lib.network.codec.StreamCodec;
+import net.liukrast.deployer.lib.network.codec.StreamCodecs;
 import com.mojang.serialization.Codec;
 import com.simibubi.create.content.logistics.filter.FilterItemStack;
 import it.unimi.dsi.fastutil.Hash;
@@ -15,21 +17,19 @@ import net.liukrast.repackaged.registry.RepackagedDataComponentTypes;
 import net.liukrast.repackaged.registry.RepackagedItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponentType;
+import net.liukrast.deployer.lib.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidStackLinkedSet;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import net.neoforged.neoforge.registries.DeferredItem;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -37,12 +37,12 @@ import java.util.List;
 import java.util.Random;
 
 public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStack, IFluidHandler> {
-    private static final Codec<GenericRequestPromise<FluidStack>> REQUEST_CODEC =  GenericRequestPromise.simpleCodec(FluidStack.OPTIONAL_CODEC);
-    private static final IValueHandler<Fluid, FluidStack, IFluidHandler> VALUE_HANDLER = new IValueHandler<>(FluidStack.OPTIONAL_CODEC, FluidStack.OPTIONAL_STREAM_CODEC) {
+    private static final Codec<GenericRequestPromise<FluidStack>> REQUEST_CODEC =  GenericRequestPromise.simpleCodec(FluidStack.CODEC);
+    private static final IValueHandler<Fluid, FluidStack, IFluidHandler> VALUE_HANDLER = new IValueHandler<>(FluidStack.CODEC, StreamCodecs.OPTIONAL_FLUID_STACK) {
 
         @Override
         public Hash.Strategy<? super FluidStack> hashStrategy() {
-            return FluidStackLinkedSet.TYPE_AND_COMPONENTS;
+            return FluidStackHashStrategy.TYPE_AND_TAG;
         }
 
         @Override
@@ -82,7 +82,7 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
 
         @Override
         public FluidStack copyWithCount(FluidStack stack, int amount) {
-            return stack.copyWithAmount(amount);
+            return new FluidStack(stack, amount);
         }
 
         @Override
@@ -113,7 +113,7 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
 
         @Override
         public int maxCountPerSlot() {
-            return RepackagedConfig.Server.BOTTLE_CAPACITY.getAsInt();
+            return RepackagedConfig.Server.BOTTLE_CAPACITY.get();
         }
 
         @Override
@@ -139,7 +139,7 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
 
         @Override
         public IFluidHandler create(int slots) {
-            return new FluidTank(RepackagedConfig.Server.BOTTLE_CAPACITY.getAsInt());
+            return new FluidTank(RepackagedConfig.Server.BOTTLE_CAPACITY.get());
         }
 
         @Override
@@ -171,14 +171,14 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
 
         @Override
         public DataComponentType<? super GenericPackageOrderData<FluidStack>> getComponent() {
-            return RepackagedDataComponentTypes.BOTTLE_ORDER_DATA.get();
+            return RepackagedDataComponentTypes.BOTTLE_ORDER_DATA;
         }
     };
 
     private static final IPackageHandler<Fluid, FluidStack, IFluidHandler> PACKAGE_HANDLER = new IPackageHandler<>() {
         @Override
         public void setBoxContent(ItemStack stack, IFluidHandler inventory) {
-            stack.set(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.copyOf(inventory.getFluidInTank(0)));
+            RepackagedDataComponentTypes.BOTTLE_CONTENTS.set(stack, inventory.getFluidInTank(0).copy());
         }
 
         private static final Random STYLE_PICKER = new Random();
@@ -186,30 +186,30 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
 
         @Override
         public ItemStack getRandomBox() {
-            List<DeferredItem<UnwrappablePackageItem>> pool = !RepackagedItems.RARE_BOTTLES.isEmpty() && STYLE_PICKER.nextInt(RARE_CHANCE) == 0 ? RepackagedItems.RARE_BOTTLES : RepackagedItems.STANDARD_BOTTLES;
+            List<RegistryObject<UnwrappablePackageItem>> pool = !RepackagedItems.RARE_BOTTLES.isEmpty() && STYLE_PICKER.nextInt(RARE_CHANCE) == 0 ? RepackagedItems.RARE_BOTTLES : RepackagedItems.STANDARD_BOTTLES;
             return new ItemStack(pool.get(STYLE_PICKER.nextInt(pool.size())).get());
         }
 
         @Override
         public IFluidHandler getContents(ItemStack box) {
-            FluidTank newInv = new FluidTank(RepackagedConfig.Server.BOTTLE_CAPACITY.getAsInt());
-            SimpleFluidContent contents = box.getOrDefault(RepackagedDataComponentTypes.BOTTLE_CONTENTS.get(), SimpleFluidContent.EMPTY);
+            FluidTank newInv = new FluidTank(RepackagedConfig.Server.BOTTLE_CAPACITY.get());
+            FluidStack contents = RepackagedDataComponentTypes.BOTTLE_CONTENTS.getOrDefault(box, FluidStack.EMPTY);
             newInv.fill(contents.copy(), IFluidHandler.FluidAction.EXECUTE);
             return newInv;
         }
 
         @Override
         public DataComponentType<GenericPackageOrderData<FluidStack>> packageOrderData() {
-            return RepackagedDataComponentTypes.BOTTLE_ORDER_DATA.get();
+            return RepackagedDataComponentTypes.BOTTLE_ORDER_DATA;
         }
 
         @Override
         public DataComponentType<GenericOrderContained<FluidStack>> packageOrderContext() {
-            return RepackagedDataComponentTypes.BOTTLE_ORDER_CONTEXT.get();
+            return RepackagedDataComponentTypes.BOTTLE_ORDER_CONTEXT;
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, Item.TooltipContext tooltipContext, List<Component> tooltipComponents, TooltipFlag tooltipFlag, IFluidHandler handler) {
+        public void appendHoverText(ItemStack stack, @Nullable Level tooltipContext, List<Component> tooltipComponents, TooltipFlag tooltipFlag, IFluidHandler handler) {
             int visibleNames = 0;
             int skippedNames = 0;
             for(int i = 0; i < handler.getTanks(); i++) {
@@ -222,7 +222,7 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
                 }
 
                 visibleNames++;
-                tooltipComponents.add(BigFluidStack.getHoverName()
+                tooltipComponents.add(BigFluidStack.getDisplayName()
                         .copy()
                         .append(" x" + BigFluidStack.getAmount() + "Mb")
                         .withStyle(ChatFormatting.GRAY));
@@ -259,7 +259,7 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
     }
 
     @Override
-    public BlockCapability<IFluidHandler, @Nullable Direction> getBlockCapability() {
-        return Capabilities.FluidHandler.BLOCK;
+    public Capability<IFluidHandler> getBlockCapability() {
+        return ForgeCapabilities.FLUID_HANDLER;
     }
 }

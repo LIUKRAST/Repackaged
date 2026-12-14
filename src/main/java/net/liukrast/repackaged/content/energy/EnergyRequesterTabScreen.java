@@ -24,7 +24,7 @@ public class EnergyRequesterTabScreen extends RequesterTabScreen<EnergyStack> {
 
     private int amount;
     public EnergyRequesterTabScreen(RedstoneRequesterMenu container, StockInventoryType<?, EnergyStack, ?> type, GenericOrderContained<EnergyStack> data) {
-        super(container, RepackagedItems.STANDARD_BATTERIES.getFirst().asItem(), type, data);
+        super(container, RepackagedItems.STANDARD_BATTERIES.get(0).get().asItem(), type, data);
     }
 
     @Override
@@ -33,7 +33,7 @@ public class EnergyRequesterTabScreen extends RequesterTabScreen<EnergyStack> {
     }
 
     @Override
-    public void renderBackground(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(@NotNull GuiGraphics guiGraphics) {
         guiGraphics.blit(TEXTURE, 17, 8, 0, 0, 186, 32);
         guiGraphics.blit(TEXTURE, 17+5, 8+7, 0, 160, 176, 13);
         DecimalFormat df = new DecimalFormat("#,###", new DecimalFormatSymbols(Locale.ITALY));
@@ -41,7 +41,7 @@ public class EnergyRequesterTabScreen extends RequesterTabScreen<EnergyStack> {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
         int scrollAmount = hasControlDown() ? 1000 : hasShiftDown() ? 1 : hasAltDown() ? 100_000 : 100;
         int scrolled = Mth.clamp(
                 (int)(amount + Math.signum(scrollY) * scrollAmount),
@@ -50,6 +50,6 @@ public class EnergyRequesterTabScreen extends RequesterTabScreen<EnergyStack> {
         );
         amount = scrolled;
         orderData = type.valueHandler().createContained(List.of(new EnergyStack(scrolled, Optional.empty())));
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        return super.mouseScrolled(mouseX, mouseY, scrollY);
     }
 }

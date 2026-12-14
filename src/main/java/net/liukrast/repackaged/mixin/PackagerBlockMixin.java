@@ -12,11 +12,11 @@ import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(PackagerBlock.class)
+@Mixin(value = PackagerBlock.class, remap = false)
 public class PackagerBlockMixin {
 
     @ModifyExpressionValue(
-            method = "lambda$useItemOn$0",
+            method = "lambda$use$0",
             at = @At(
                     value = "FIELD",
                     target = "Lcom/simibubi/create/content/logistics/packager/PackagerBlockEntity;heldBox:Lnet/minecraft/world/item/ItemStack;",
@@ -30,7 +30,7 @@ public class PackagerBlockMixin {
     }
 
     @WrapOperation(
-            method = "lambda$useItemOn$0",
+            method = "lambda$use$0",
             at = @At(value = "FIELD", target = "Lcom/simibubi/create/content/logistics/packager/PackagerBlockEntity;heldBox:Lnet/minecraft/world/item/ItemStack;", opcode = Opcodes.PUTFIELD)
     )
     private static void lambda$useItemOn$0(PackagerBlockEntity instance, ItemStack value, Operation<Void> original) {

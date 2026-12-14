@@ -4,8 +4,8 @@ import appeng.api.networking.IGrid;
 import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEKey;
 import com.tom.stockbridge.ae.AbstractAEStockBridgeBlockEntity;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -83,7 +83,7 @@ public class BridgeFluidHandler implements IFluidHandler {
             return FluidStack.EMPTY;
         if (action.execute())
             invalidate();
-        return resource.copyWithAmount(drained);
+        return new FluidStack(resource, drained);
     }
 
     @Override
@@ -91,6 +91,6 @@ public class BridgeFluidHandler implements IFluidHandler {
         List<FluidStack> fluids = fluids();
         if (fluids.isEmpty() || maxDrain <= 0)
             return FluidStack.EMPTY;
-        return drain(fluids.getFirst().copyWithAmount(maxDrain), action);
+        return drain(new FluidStack(fluids.get(0), maxDrain), action);
     }
 }

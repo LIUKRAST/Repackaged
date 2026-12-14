@@ -1,10 +1,10 @@
 package net.liukrast.repackaged.content.energy;
 
+import net.minecraft.network.FriendlyByteBuf;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import net.liukrast.deployer.lib.network.codec.ByteBufCodecs;
+import net.liukrast.deployer.lib.network.codec.StreamCodec;
 
 import java.util.Optional;
 
@@ -16,7 +16,7 @@ public class EnergyStack {
             Codec.STRING.optionalFieldOf("owner").forGetter(EnergyStack::getOwner)
     ).apply(instance, EnergyStack::new));
 
-    public static final StreamCodec<ByteBuf, EnergyStack> STREAM_CODEC = StreamCodec.composite(
+    public static final StreamCodec<FriendlyByteBuf, EnergyStack> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.INT, EnergyStack::getAmount,
             ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8), EnergyStack::getOwner,
             EnergyStack::new

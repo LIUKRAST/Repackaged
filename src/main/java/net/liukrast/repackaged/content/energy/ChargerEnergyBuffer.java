@@ -1,7 +1,7 @@
 package net.liukrast.repackaged.content.energy;
 
 import net.liukrast.repackaged.RepackagedConfig;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.minecraftforge.energy.IEnergyStorage;
 
 public class ChargerEnergyBuffer implements IEnergyStorage {
     private final Runnable onChanged;
@@ -38,7 +38,7 @@ public class ChargerEnergyBuffer implements IEnergyStorage {
 
     @Override
     public int getMaxEnergyStored() {
-        return RepackagedConfig.Server.BATTERY_CHARGER_BUFFER.getAsInt();
+        return RepackagedConfig.Server.BATTERY_CHARGER_BUFFER.get();
     }
 
     @Override

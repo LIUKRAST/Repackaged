@@ -1,21 +1,23 @@
 package net.liukrast.repackaged.registry;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.ItemStack;
 import net.liukrast.repackaged.content.module.RepackagedModule;
 import net.liukrast.deployer.lib.helper.MinecraftHelpers;
 import net.liukrast.deployer.lib.logistics.packager.GenericPackageItem;
 import net.liukrast.repackaged.Repackaged;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.CreativeModeTab;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
 
 public class RepackagedCreativeModeTabs {
     private RepackagedCreativeModeTabs() {}
 
-    private static final DeferredRegister<CreativeModeTab> REGISTER = DeferredRegister.create(BuiltInRegistries.CREATIVE_MODE_TAB, Repackaged.CONSTANTS.getModId());
+    private static final DeferredRegister<CreativeModeTab> REGISTER = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Repackaged.CONSTANTS.getModId());
 
     static {
-        REGISTER.register("main_tab", () -> MinecraftHelpers.CreativeTabs.createMainTab(Repackaged.CONSTANTS.getModId(), RepackagedItems.STANDARD_BOTTLES.getFirst().toStack())
+        REGISTER.register("main_tab", () -> MinecraftHelpers.CreativeTabs.createMainTab(Repackaged.CONSTANTS.getModId(), new ItemStack(RepackagedItems.STANDARD_BOTTLES.get(0).get()))
                 .displayItems((pars, out) -> {
                     for(var entry : RepackagedBlocks.ITEMS.getEntries()) {
                         if(RepackagedModule.isHidden(entry.get())) continue;

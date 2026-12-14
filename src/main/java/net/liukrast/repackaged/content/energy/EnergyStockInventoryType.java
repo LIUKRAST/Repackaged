@@ -14,18 +14,18 @@ import net.liukrast.repackaged.registry.RepackagedDataComponentTypes;
 import net.liukrast.repackaged.registry.RepackagedItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponentType;
+import net.liukrast.deployer.lib.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.EnergyStorage;
-import net.neoforged.neoforge.energy.IEnergyStorage;
-import net.neoforged.neoforge.registries.DeferredItem;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.energy.EnergyStorage;
+import net.minecraftforge.energy.IEnergyStorage;
+import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -41,7 +41,7 @@ public class EnergyStockInventoryType extends StockInventoryType<Energy, EnergyS
             BlockEntity targetBE = level.getBlockEntity(pos);
             if(targetBE == null) return false;
 
-            IEnergyStorage energyStorage = level.getCapability(getBlockCapability(), pos, state, targetBE, null);
+            IEnergyStorage energyStorage = targetBE.getCapability(getBlockCapability(), null).resolve().orElse(null);
             if(energyStorage == null)
                 return false;
 
@@ -145,7 +145,7 @@ public class EnergyStockInventoryType extends StockInventoryType<Energy, EnergyS
 
         @Override
         public int maxCountPerSlot() {
-            return RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt();
+            return RepackagedConfig.Server.MAX_BATTERY_ENERGY.get();
         }
 
         @Override
@@ -173,7 +173,7 @@ public class EnergyStockInventoryType extends StockInventoryType<Energy, EnergyS
 
         @Override
         public IEnergyStorage create(int i) {
-            return new EnergyStorage(RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt());
+            return new EnergyStorage(RepackagedConfig.Server.MAX_BATTERY_ENERGY.get());
         }
 
         @Override
@@ -206,14 +206,14 @@ public class EnergyStockInventoryType extends StockInventoryType<Energy, EnergyS
 
         @Override
         public DataComponentType<? super GenericPackageOrderData<EnergyStack>> getComponent() {
-            return RepackagedDataComponentTypes.BATTERY_ORDER_DATA.get();
+            return RepackagedDataComponentTypes.BATTERY_ORDER_DATA;
         }
     };
 
     private static final IPackageHandler<Energy, EnergyStack, IEnergyStorage> PACKAGE_HANDLER = new IPackageHandler<>() {
         @Override
         public void setBoxContent(ItemStack stack, IEnergyStorage inventory) {
-            stack.set(RepackagedDataComponentTypes.BATTERY_CONTENTS, inventory.getEnergyStored());
+            RepackagedDataComponentTypes.BATTERY_CONTENTS.set(stack, inventory.getEnergyStored());
         }
 
         private static final Random STYLE_PICKER = new Random();
@@ -221,27 +221,27 @@ public class EnergyStockInventoryType extends StockInventoryType<Energy, EnergyS
 
         @Override
         public ItemStack getRandomBox() {
-            List<DeferredItem<EnergyBox>> pool = !RepackagedItems.RARE_BATTERIES.isEmpty() && STYLE_PICKER.nextInt(RARE_CHANCE) == 0 ? RepackagedItems.RARE_BATTERIES : RepackagedItems.STANDARD_BATTERIES;
+            List<RegistryObject<EnergyBox>> pool = !RepackagedItems.RARE_BATTERIES.isEmpty() && STYLE_PICKER.nextInt(RARE_CHANCE) == 0 ? RepackagedItems.RARE_BATTERIES : RepackagedItems.STANDARD_BATTERIES;
             return new ItemStack(pool.get(STYLE_PICKER.nextInt(pool.size())).get());
         }
 
         @Override
         public IEnergyStorage getContents(ItemStack box) {
-            return box.getCapability(Capabilities.EnergyStorage.ITEM);
+            return box.getCapability(ForgeCapabilities.ENERGY).resolve().orElse(null);
         }
 
         @Override
         public DataComponentType<GenericPackageOrderData<EnergyStack>> packageOrderData() {
-            return RepackagedDataComponentTypes.BATTERY_ORDER_DATA.get();
+            return RepackagedDataComponentTypes.BATTERY_ORDER_DATA;
         }
 
         @Override
         public DataComponentType<GenericOrderContained<EnergyStack>> packageOrderContext() {
-            return RepackagedDataComponentTypes.BATTERY_ORDER_CONTEXT.get();
+            return RepackagedDataComponentTypes.BATTERY_ORDER_CONTEXT;
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, Item.TooltipContext tooltipContext, List<Component> tooltipComponents, TooltipFlag tooltipFlag, IEnergyStorage handler) {
+        public void appendHoverText(ItemStack stack, @Nullable Level tooltipContext, List<Component> tooltipComponents, TooltipFlag tooltipFlag, IEnergyStorage handler) {
             tooltipComponents.add(Component.literal(handler.getEnergyStored() + "⚡").withStyle(ChatFormatting.GRAY));
         }
     };
@@ -267,7 +267,7 @@ public class EnergyStockInventoryType extends StockInventoryType<Energy, EnergyS
     }
 
     @Override
-    public BlockCapability<IEnergyStorage, @Nullable Direction> getBlockCapability() {
-        return Capabilities.EnergyStorage.BLOCK;
+    public Capability<IEnergyStorage> getBlockCapability() {
+        return ForgeCapabilities.ENERGY;
     }
 }

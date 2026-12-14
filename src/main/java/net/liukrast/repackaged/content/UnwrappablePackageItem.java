@@ -30,9 +30,9 @@ public class UnwrappablePackageItem extends GenericPackageItem {
     }
 
     @Override
-    public boolean canBeHurtBy(@NotNull ItemStack stack, DamageSource source) {
+    public boolean canBeHurtBy(DamageSource source) {
         if(source.is(AllDamageTypes.SAW)) return false;
-        return super.canBeHurtBy(stack, source);
+        return super.canBeHurtBy(source);
     }
 
     @Override

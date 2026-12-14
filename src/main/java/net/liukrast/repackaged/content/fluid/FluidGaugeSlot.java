@@ -9,7 +9,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidStack;
 
 import java.util.List;
 
@@ -20,7 +20,7 @@ public class FluidGaugeSlot extends StockSlot<FluidStack, FluidPanelBehaviour> {
 
     @Override
     public Component getTitle(FluidStack fluidStack) {
-        return fluidStack.getHoverName();
+        return fluidStack.getDisplayName();
     }
 
     @Override
@@ -42,7 +42,7 @@ public class FluidGaugeSlot extends StockSlot<FluidStack, FluidPanelBehaviour> {
         }
         if(panel.hasInteraction("restocker")) {
             graphics.renderComponentTooltip(Minecraft.getInstance().font,
-                    List.of(CreateLang.translate("gui.factory_panel.sending_item", CreateLang.builder().add(stack.getHoverName().copy())
+                    List.of(CreateLang.translate("gui.factory_panel.sending_item", CreateLang.builder().add(stack.getDisplayName().copy())
                                             .string())
                                     .color(ScrollInput.HEADER_RGB)
                                     .component(),
@@ -58,7 +58,7 @@ public class FluidGaugeSlot extends StockSlot<FluidStack, FluidPanelBehaviour> {
 
 
         graphics.renderComponentTooltip(Minecraft.getInstance().font,
-                List.of(CreateLang.translate("gui.factory_panel.sending_item", CreateLang.builder().add(stack.getHoverName().copy())
+                List.of(CreateLang.translate("gui.factory_panel.sending_item", CreateLang.builder().add(stack.getDisplayName().copy())
                                         .add(CreateLang.text(" x" + stack.getAmount() + "Mb"))
                                         .string())
                                 .color(ScrollInput.HEADER_RGB)

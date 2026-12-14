@@ -1,10 +1,9 @@
 package net.liukrast.repackaged;
 
+import net.liukrast.deployer.lib.component.DataComponentType;
 import com.simibubi.create.api.contraption.BlockMovementChecks;
-import com.simibubi.create.api.packager.unpacking.UnpackingHandler;
 import net.liukrast.deployer.lib.helper.Constants;
 import net.liukrast.repackaged.content.logistics.PackageShelfBlock;
-import net.liukrast.repackaged.content.logistics.VanillaCrafterUnpackingHandler;
 import net.liukrast.repackaged.datagen.*;
 import net.liukrast.repackaged.datagen.loot.RepackagedBlockLootSubProvider;
 import net.liukrast.repackaged.datagen.tags.RepackagedBlockTagsProvider;
@@ -15,30 +14,30 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
-import net.neoforged.neoforge.energy.ComponentEnergyStorage;
-import net.neoforged.neoforge.registries.DeferredItem;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.crafting.CraftingHelper;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.liukrast.repackaged.content.module.ModuleEnabledCondition;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.data.event.GatherDataEvent;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.stream.Stream;
 
 @Mod("repackaged")
 public class Repackaged {
     public static final Constants CONSTANTS = Constants.of("repackaged");
 
-    public Repackaged(IEventBus eventBus, ModContainer container) {
+    public Repackaged() {
+        IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
         RepackagedBlockEntityTypes.register(eventBus);
         RepackagedBlocks.register(eventBus);
         RepackagedDataComponentTypes.register(eventBus);
@@ -49,10 +48,11 @@ public class Repackaged {
         RepackagedCreativeModeTabs.register(eventBus);
         RepackagedPanels.register(eventBus);
         RepackagedArmInteractionPointTypes.register(eventBus);
-        RepackagedConditionCodecs.register(eventBus);
+        CraftingHelper.register(ModuleEnabledCondition.Serializer.INSTANCE);
 
-        container.registerConfig(ModConfig.Type.STARTUP, RepackagedConfig.Startup.SPEC);
-        container.registerConfig(ModConfig.Type.SERVER, RepackagedConfig.Server.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, RepackagedConfig.Startup.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, RepackagedConfig.Server.SPEC);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RepackagedClient.init(eventBus));
 
         BlockMovementChecks.registerAttachedCheck((state, level, pos, dir) -> {
             var block = RepackagedBlocks.PACKAGE_SHELF.get();
@@ -66,42 +66,6 @@ public class Repackaged {
             return BlockMovementChecks.CheckResult.PASS;
         });
 
-
-        //noinspection UnstableApiUsage
-        UnpackingHandler.REGISTRY.register(Blocks.CRAFTER, VanillaCrafterUnpackingHandler.INSTANCE);
-    }
-
-    @SubscribeEvent
-    public void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(
-                Capabilities.ItemHandler.BLOCK,
-                RepackagedBlockEntityTypes.FLUID_PACKAGER.get(),
-                (be, context) -> be.inventory
-        );
-
-        event.registerBlockEntity(
-                Capabilities.ItemHandler.BLOCK,
-                RepackagedBlockEntityTypes.BATTERY_CHARGER.get(),
-                (be, context) -> be.inventory
-        );
-
-        event.registerBlockEntity(
-                Capabilities.EnergyStorage.BLOCK,
-                RepackagedBlockEntityTypes.BATTERY_CHARGER.get(),
-                (be, context) -> be.getExternalInput()
-        );
-
-        event.registerItem(
-                Capabilities.EnergyStorage.ITEM,
-                (stack, $) -> new ComponentEnergyStorage(stack, RepackagedDataComponentTypes.BATTERY_CONTENTS.get(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt(), RepackagedConfig.Server.MAX_BATTERY_ENERGY.getAsInt()),
-                Stream.concat(RepackagedItems.RARE_BATTERIES.stream(), RepackagedItems.STANDARD_BATTERIES.stream()).toArray(DeferredItem[]::new)
-        );
-
-        event.registerBlockEntity(
-                Capabilities.ItemHandler.BLOCK,
-                RepackagedBlockEntityTypes.PACKAGE_SHELF.get(),
-                (be, context) -> be.inventory
-        );
     }
 
     @SubscribeEvent
@@ -117,13 +81,11 @@ public class Repackaged {
         var blockTagProvider = new RepackagedBlockTagsProvider(packOutput, lookupProvider, helper);
         generator.addProvider(event.includeServer(), blockTagProvider);
         generator.addProvider(event.includeServer(), new RepackagedItemTagsProvider(packOutput, lookupProvider, blockTagProvider.contentsGetter(), helper));
-        generator.addProvider(event.includeServer(), new RepackagedRecipeProvider(packOutput, lookupProvider));
-        var dataPackProvider = new RepackagedDatapackBuiltinEntriesProvider(packOutput, lookupProvider);
-        generator.addProvider(event.includeServer(), dataPackProvider);
+        generator.addProvider(event.includeServer(), new RepackagedRecipeProvider(packOutput));
         generator.addProvider(event.includeServer(), new LootTableProvider(packOutput, Collections.emptySet(),
                 List.of(
                         new LootTableProvider.SubProviderEntry(RepackagedBlockLootSubProvider::new, LootContextParamSets.BLOCK)
-                ), lookupProvider));
+                )));
         //generator.addProvider(event.includeServer(), )
     }
 }

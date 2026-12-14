@@ -13,9 +13,8 @@ import net.liukrast.repackaged.registry.RepackagedStockInventoryTypes;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import static net.liukrast.deployer.lib.helper.PonderSceneHelpers.displayText;
 import static net.liukrast.deployer.lib.helper.PonderSceneHelpers.simpleInit;
@@ -38,7 +37,7 @@ public class StackedPackagersPonder implements Ponder {
         scene.idle(20);
 
         ItemStack bottle = RepackagedStockInventoryTypes.FLUID.get().packageHandler().getRandomBox();
-        bottle.set(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.copyOf(stack));
+        RepackagedDataComponentTypes.BOTTLE_CONTENTS.set(bottle, stack.copy());
         scene.overlay()
                 .showControls(util.vector()
                         .of(3.5, 4, 2.5), Pointing.DOWN, 40)

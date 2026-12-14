@@ -4,15 +4,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.foundation.item.render.CustomRenderedItemModel;
 import com.simibubi.create.foundation.item.render.CustomRenderedItemModelRenderer;
 import com.simibubi.create.foundation.item.render.PartialItemModelRenderer;
-import net.createmod.catnip.platform.NeoForgeCatnipServices;
+import net.createmod.catnip.platform.ForgeCatnipServices;
 import net.liukrast.deployer.lib.logistics.packager.GenericPackageItem;
 import net.liukrast.repackaged.RepackagedConfig;
 import net.liukrast.repackaged.registry.RepackagedDataComponentTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
+import net.minecraftforge.fluids.FluidStack;
 
 public class BottleRenderer extends CustomRenderedItemModelRenderer {
 
@@ -24,10 +23,10 @@ public class BottleRenderer extends CustomRenderedItemModelRenderer {
 
     public static void render(ItemStack stack, PoseStack ms, MultiBufferSource buffer, int light) {
         if(!(stack.getItem() instanceof GenericPackageItem gpi)) return;
-        FluidStack fs = stack.getOrDefault(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY).copy();
+        FluidStack fs = RepackagedDataComponentTypes.BOTTLE_CONTENTS.getOrDefault(stack, FluidStack.EMPTY).copy();
         if(fs.isEmpty()) return;
         float w = gpi.style.width()/16f;
-        float h = gpi.style.height()/16f * fs.getAmount()/ (float)RepackagedConfig.Server.BOTTLE_CAPACITY.getAsInt();
+        float h = gpi.style.height()/16f * fs.getAmount()/ (float)RepackagedConfig.Server.BOTTLE_CAPACITY.get();
 
         float x = -gpi.style.width()/32f;
         float y = -1/2f;
@@ -35,7 +34,7 @@ public class BottleRenderer extends CustomRenderedItemModelRenderer {
         float shrink = 0.01f;
 
         ms.pushPose();
-        NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(fs, x+shrink, y+shrink, x+shrink, w+x-shrink, h+y-shrink, w+x-shrink, buffer,
+        ForgeCatnipServices.FLUID_RENDERER.renderFluidBox(fs, x+shrink, y+shrink, x+shrink, w+x-shrink, h+y-shrink, w+x-shrink, buffer,
                 ms, light, false, true);
         ms.popPose();
     }

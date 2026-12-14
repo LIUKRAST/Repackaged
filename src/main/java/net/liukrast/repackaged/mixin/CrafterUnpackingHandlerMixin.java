@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-@Mixin(CrafterUnpackingHandler.class)
+@Mixin(value = CrafterUnpackingHandler.class, remap = false)
 public class CrafterUnpackingHandlerMixin {
     @ModifyArg(
             method = "unpack",

@@ -1,0 +1,37 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "repackaged:module_enabled",
+          "module": "fluid"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "key": {
+          "a": {
+            "item": "minecraft:copper_ingot"
+          },
+          "b": {
+            "item": "create:cardboard_block"
+          },
+          "c": {
+            "item": "minecraft:redstone"
+          }
+        },
+        "pattern": [
+          " a ",
+          "aba",
+          "cac"
+        ],
+        "result": {
+          "item": "repackaged:fluid_packager"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

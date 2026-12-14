@@ -59,7 +59,7 @@ public class BatteryChargerPonder implements Ponder {
                         .below());
 
         scene.idle(10);
-        ItemStack box = RepackagedItems.STANDARD_BATTERIES.getFirst().toStack();
+        ItemStack box = new ItemStack(RepackagedItems.STANDARD_BATTERIES.get(0).get());
         PonderHilo.packagerCreate(scene, chargerPos, box);
         scene.idle(30);
 

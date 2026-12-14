@@ -7,7 +7,7 @@ import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntit
 import com.simibubi.create.content.logistics.filter.FilterItemStack;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBox;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
-import net.createmod.catnip.platform.NeoForgeCatnipServices;
+import net.createmod.catnip.platform.ForgeCatnipServices;
 import net.liukrast.deployer.lib.blockEntity.behaviour.advancedValueSettings.RowData;
 import net.liukrast.deployer.lib.helper.box.FluidValueBox;
 import net.liukrast.deployer.lib.logistics.IPromiseVisuals;
@@ -25,9 +25,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.fluids.FluidStack;
 
 import java.util.List;
 
@@ -54,7 +54,7 @@ public class FluidPanelBehaviour extends StockPanelBehaviour<Fluid, FluidStack> 
 
     @Override
     public Component getHoverName() {
-        return getStack().getHoverName();
+        return getStack().getDisplayName();
     }
 
     @Override
@@ -77,7 +77,7 @@ public class FluidPanelBehaviour extends StockPanelBehaviour<Fluid, FluidStack> 
             ms.mulPose(Axis.XP.rotationDegrees(-90));
             ms.translate(-4/16f, 0, -4/16f);
 
-            NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(
+            ForgeCatnipServices.FLUID_RENDERER.renderFluidBox(
                     fs, 0, 0, 0, 8/16f, 1/16f, 8/16f, buffer,
                     ms, light, false, true);
             ms.popPose();
@@ -114,12 +114,12 @@ public class FluidPanelBehaviour extends StockPanelBehaviour<Fluid, FluidStack> 
 
     @Override
     public Component getPromisedComponent(int amount) {
-        return filter.getHoverName().copy().append(" x" + amount + "Mb");
+        return filter.getDisplayName().copy().append(" x" + amount + "Mb");
     }
 
     @Override
     public ItemStack getPromisedBox() {
-        return RepackagedItems.STANDARD_BOTTLES.getFirst().toStack();
+        return new ItemStack(RepackagedItems.STANDARD_BOTTLES.get(0).get());
     }
 
     @Override

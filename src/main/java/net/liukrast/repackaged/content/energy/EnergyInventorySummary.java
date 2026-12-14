@@ -2,7 +2,7 @@ package net.liukrast.repackaged.content.energy;
 
 import net.liukrast.deployer.lib.logistics.packager.AbstractInventorySummary;
 import net.liukrast.repackaged.registry.RepackagedStockInventoryTypes;
-import net.neoforged.neoforge.common.util.Lazy;
+import net.minecraftforge.common.util.Lazy;
 
 public class EnergyInventorySummary extends AbstractInventorySummary<Energy, EnergyStack> {
 

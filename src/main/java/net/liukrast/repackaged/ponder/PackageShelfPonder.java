@@ -1,5 +1,6 @@
 package net.liukrast.repackaged.ponder;
 
+import net.minecraft.world.phys.Vec3;
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.box.PackageStyles;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
@@ -43,14 +44,14 @@ public class PackageShelfPonder implements Ponder {
 
         ItemStack bottle = RepackagedStockInventoryTypes.FLUID.get().packageHandler().getRandomBox();
         ItemStack box = PackageStyles.getDefaultBox();
-        //bottle.set(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.copyOf(stack));
+        //RepackagedDataComponentTypes.BOTTLE_CONTENTS.set(bottle, stack.copy());
         scene.overlay()
-                .showControls(util.grid().at(2,1,3).getBottomCenter(), Pointing.DOWN, 20)
+                .showControls(Vec3.atBottomCenterOf(util.grid().at(2,1,3)), Pointing.DOWN, 20)
                 .withItem(bottle);
         scene.idle(30);
 
         scene.overlay()
-                .showControls(util.grid().at(2,1,3).getBottomCenter(), Pointing.DOWN, 20)
+                .showControls(Vec3.atBottomCenterOf(util.grid().at(2,1,3)), Pointing.DOWN, 20)
                 .withItem(box);
         scene.idle(40);
 

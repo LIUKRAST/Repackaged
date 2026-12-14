@@ -1,6 +1,6 @@
 package net.liukrast.repackaged.content.energy;
 
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.minecraftforge.energy.IEnergyStorage;
 
 public record CombinedEnergyStorage(IEnergyStorage external, IEnergyStorage buffer) implements IEnergyStorage {
 

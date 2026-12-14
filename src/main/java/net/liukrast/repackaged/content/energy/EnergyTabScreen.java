@@ -15,7 +15,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.minecraftforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -39,7 +39,7 @@ public class EnergyTabScreen extends KeeperTabScreen implements ProvidesOrder<En
     public int amountToOrder = 0;
 
     public EnergyTabScreen(KeeperSourceContext context) {
-        super(context, Component.translatable("stock_inventory_type.repackaged.energy"), RepackagedItems.STANDARD_BATTERIES.getFirst().asItem());
+        super(context, Component.translatable("stock_inventory_type.repackaged.energy"), RepackagedItems.STANDARD_BATTERIES.get(0).get().asItem());
     }
 
     @Override
@@ -78,10 +78,10 @@ public class EnergyTabScreen extends KeeperTabScreen implements ProvidesOrder<En
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
         int scrollAmount = hasControlDown() ? 1000 : hasShiftDown() ? 1 : hasAltDown() ? 100_000 : 100;
         amountToOrder = (int)Mth.clamp(amountToOrder + scrollY * scrollAmount, 0, amountInStorage);
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        return super.mouseScrolled(mouseX, mouseY, scrollY);
     }
 
     @Override

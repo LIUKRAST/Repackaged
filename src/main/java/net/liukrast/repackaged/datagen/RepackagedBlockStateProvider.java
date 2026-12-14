@@ -5,8 +5,8 @@ import net.liukrast.repackaged.content.logistics.PackagerConnectorBlock;
 import net.liukrast.repackaged.registry.RepackagedBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraftforge.client.model.generators.BlockStateProvider;
+import net.minecraftforge.common.data.ExistingFileHelper;
 
 public class RepackagedBlockStateProvider extends BlockStateProvider {
     public RepackagedBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {

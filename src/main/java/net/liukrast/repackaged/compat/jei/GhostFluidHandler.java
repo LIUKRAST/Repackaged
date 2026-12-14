@@ -5,14 +5,14 @@ import com.simibubi.create.content.logistics.redstoneRequester.RedstoneRequester
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
 import mezz.jei.api.ingredients.ITypedIngredient;
-import mezz.jei.api.neoforge.NeoForgeTypes;
+import mezz.jei.api.forge.ForgeTypes;
 import net.liukrast.deployer.lib.helper.ClientRegisterHelpers;
 import net.liukrast.repackaged.content.fluid.FluidRequesterTabScreen;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidStack;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.LinkedList;
@@ -24,7 +24,7 @@ public class GhostFluidHandler implements IGhostIngredientHandler<RedstoneReques
     @Override
     public <I> List<Target<I>> getTargetsTyped(RedstoneRequesterScreen gui, ITypedIngredient<I> ingredient, boolean doStart) {
         List<Target<I>> targets = new LinkedList<>();
-        if(ingredient.getType() != NeoForgeTypes.FLUID_STACK && ingredient.getType() != VanillaTypes.ITEM_STACK) return targets;
+        if(ingredient.getType() != ForgeTypes.FLUID_STACK && ingredient.getType() != VanillaTypes.ITEM_STACK) return targets;
         if(ingredient.getIngredient() instanceof ItemStack stack && FilterItemStack.of(stack).fluid(Minecraft.getInstance().level).isEmpty()) return targets;
         if(ClientRegisterHelpers.getSelectedRequesterTab(gui) instanceof FluidRequesterTabScreen fRTS) {
             for(int i = 0; i < 9; i++) {
@@ -58,11 +58,11 @@ public class GhostFluidHandler implements IGhostIngredientHandler<RedstoneReques
         @Override
         public void accept(I ingredient) {
             if(ingredient instanceof FluidStack fs) {
-                fs = fs.copyWithAmount(1000);
+                fs = new FluidStack(fs, 1000);
                 gui.setSlot(index, fs);
             }
             if(ingredient instanceof ItemStack is) {
-                gui.setSlot(index, FilterItemStack.of(is).fluid(Minecraft.getInstance().level).copyWithAmount(1000));
+                gui.setSlot(index, new FluidStack(FilterItemStack.of(is).fluid(Minecraft.getInstance().level), 1000));
             }
         }
     }

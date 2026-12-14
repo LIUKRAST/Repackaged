@@ -1,0 +1,25 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "repackaged:module_enabled",
+          "module": "fluid"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "redstone",
+        "ingredients": [
+          {
+            "item": "repackaged:fluid_gauge"
+          }
+        ],
+        "result": {
+          "item": "repackaged:fluid_gauge"
+        }
+      }
+    }
+  ]
+}

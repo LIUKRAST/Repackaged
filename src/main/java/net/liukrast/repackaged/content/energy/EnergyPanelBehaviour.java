@@ -15,7 +15,6 @@ import net.liukrast.repackaged.registry.RepackagedStockInventoryTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -47,8 +46,8 @@ public class EnergyPanelBehaviour extends StockPanelBehaviour<Energy, EnergyStac
     }
 
     @Override
-    public void easyRead(CompoundTag nbt, HolderLookup.Provider registries, boolean clientPacket) {
-        super.easyRead(nbt, registries, clientPacket);
+    public void easyRead(CompoundTag nbt, boolean clientPacket) {
+        super.easyRead(nbt, clientPacket);
         filter = filter.filter();
     }
 
@@ -106,7 +105,7 @@ public class EnergyPanelBehaviour extends StockPanelBehaviour<Energy, EnergyStac
 
     @Override
     public ItemStack getPromisedBox() {
-        return RepackagedItems.STANDARD_BATTERIES.getFirst().toStack();
+        return new ItemStack(RepackagedItems.STANDARD_BATTERIES.get(0).get());
     }
 
     @Override

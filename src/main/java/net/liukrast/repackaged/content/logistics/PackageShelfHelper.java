@@ -1,7 +1,6 @@
 package net.liukrast.repackaged.content.logistics;
 
 import com.google.common.collect.Lists;
-import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.content.logistics.packager.repackager.PackageRepackageHelper;
@@ -54,7 +53,7 @@ public class PackageShelfHelper extends PackageRepackageHelper {
         Map<Integer, Map<Integer, Map<Integer, Data>>> dataMap = new HashMap<>();
         if(collectedPackages.get(orderId).size() > sizeGetter.getAsInt()) return false;
         for(ItemStack box : collectedPackages.get(orderId)) {
-            var stockData = box.getOrDefault(DeployerDataComponents.ORDER_STOCK_TYPE_DATA, OrderStockTypeData.EMPTY);
+            var stockData = DeployerDataComponents.ORDER_STOCK_TYPE_DATA.getOrDefault(box, OrderStockTypeData.EMPTY);
             final int stockIndex = stockData.index();
             final int linkIndex;
             final int fragIndex;
@@ -63,17 +62,17 @@ public class PackageShelfHelper extends PackageRepackageHelper {
             final boolean fragFinal;
 
             if(box.getItem() instanceof GenericPackageItem item) {
-                var data = box.get(item.getType().packageHandler().packageOrderData());
+                var data = item.getType().packageHandler().packageOrderData().get(box);
                 linkIndex = data == null ? 0 : data.linkIndex();
                 fragIndex = data == null ? 0 : data.fragmentIndex();
                 linkFinal = data != null && data.isFinalLink();
                 fragFinal = data != null && data.isFinal();
             } else {
-                var data = box.get(AllDataComponents.PACKAGE_ORDER_DATA);
-                linkIndex = data == null ? 0 : data.linkIndex();
-                fragIndex = data == null ? 0 : data.fragmentIndex();
-                linkFinal = data != null && data.isFinalLink();
-                fragFinal = data != null && data.isFinal();
+                boolean hasData = PackageItem.hasFragmentData(box);
+                linkIndex = hasData ? PackageItem.getLinkIndex(box) : 0;
+                fragIndex = hasData ? PackageItem.getIndex(box) : 0;
+                linkFinal = hasData && PackageItem.isFinalLink(box);
+                fragFinal = hasData && PackageItem.isFinal(box);
             }
 
             dataMap.computeIfAbsent(stockIndex, k -> new HashMap<>())

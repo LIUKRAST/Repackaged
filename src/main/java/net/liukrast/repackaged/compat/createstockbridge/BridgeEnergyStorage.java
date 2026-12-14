@@ -3,7 +3,7 @@ package net.liukrast.repackaged.compat.createstockbridge;
 import com.glodblock.github.appflux.common.me.key.FluxKey;
 import com.glodblock.github.appflux.common.me.key.type.EnergyType;
 import com.tom.stockbridge.ae.AbstractAEStockBridgeBlockEntity;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.minecraftforge.energy.IEnergyStorage;
 
 public class BridgeEnergyStorage implements IEnergyStorage {
     private static final FluxKey FE = FluxKey.of(EnergyType.FE);

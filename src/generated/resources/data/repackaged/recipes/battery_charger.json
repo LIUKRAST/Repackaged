@@ -1,0 +1,37 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "repackaged:module_enabled",
+          "module": "energy"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "key": {
+          "a": {
+            "item": "create:brass_ingot"
+          },
+          "b": {
+            "item": "create:cardboard_block"
+          },
+          "c": {
+            "item": "minecraft:redstone"
+          }
+        },
+        "pattern": [
+          " a ",
+          "aba",
+          "cac"
+        ],
+        "result": {
+          "item": "repackaged:battery_charger"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

@@ -8,20 +8,20 @@ import net.liukrast.repackaged.content.energy.EnergyStack;
 import net.liukrast.repackaged.content.energy.EnergyStockInventoryType;
 import net.liukrast.repackaged.content.fluid.FluidStockInventoryType;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.energy.IEnergyStorage;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.energy.IEnergyStorage;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
 
 public class RepackagedStockInventoryTypes {
     private RepackagedStockInventoryTypes() {}
 
-    private static final DeferredRegister<StockInventoryType<?,?,?>> REGISTER = DeferredRegister.create(DeployerRegistries.STOCK_INVENTORY, Repackaged.CONSTANTS.getModId());
+    private static final DeferredRegister<StockInventoryType<?,?,?>> REGISTER = DeferredRegister.create(DeployerRegistries.STOCK_INVENTORY_KEY, Repackaged.CONSTANTS.getModId());
 
-    public static final DeferredHolder<StockInventoryType<?,?,?>, StockInventoryType<Fluid, FluidStack, IFluidHandler>> FLUID = REGISTER.register("fluid", FluidStockInventoryType::new);
-    public static final DeferredHolder<StockInventoryType<?,?,?>, StockInventoryType<Energy, EnergyStack, IEnergyStorage>> ENERGY = REGISTER.register("energy", EnergyStockInventoryType::new);
+    public static final RegistryObject<StockInventoryType<Fluid, FluidStack, IFluidHandler>> FLUID = REGISTER.register("fluid", FluidStockInventoryType::new);
+    public static final RegistryObject<StockInventoryType<Energy, EnergyStack, IEnergyStorage>> ENERGY = REGISTER.register("energy", EnergyStockInventoryType::new);
 
     public static void register(IEventBus eventBus) {
         REGISTER.register(eventBus);

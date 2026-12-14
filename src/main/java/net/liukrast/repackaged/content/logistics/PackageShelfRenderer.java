@@ -95,9 +95,4 @@ public class PackageShelfRenderer extends SmartBlockEntityRenderer<PackageShelfB
         }
         ms.popPose();
     }
-
-    @Override
-    public @NotNull AABB getRenderBoundingBox(@NotNull PackageShelfBlockEntity blockEntity) {
-        return super.getRenderBoundingBox(blockEntity).expandTowards(0, blockEntity.getSize()-1, 0);
-    }
 }

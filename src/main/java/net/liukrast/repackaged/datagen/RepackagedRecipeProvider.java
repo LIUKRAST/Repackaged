@@ -6,24 +6,32 @@ import net.liukrast.repackaged.content.module.ModuleEnabledCondition;
 import net.liukrast.repackaged.content.module.RepackagedModule;
 import net.liukrast.repackaged.registry.RepackagedBlocks;
 import net.liukrast.repackaged.registry.RepackagedItems;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.common.conditions.IConditionBuilder;
+import net.minecraftforge.common.crafting.ConditionalRecipe;
+import net.minecraftforge.common.crafting.conditions.ICondition;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 
-public class RepackagedRecipeProvider extends RecipeProvider implements IConditionBuilder {
-    public RepackagedRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries);
+public class RepackagedRecipeProvider extends RecipeProvider {
+    public RepackagedRecipeProvider(PackOutput output) {
+        super(output);
+    }
+
+    private static Consumer<FinishedRecipe> withCondition(Consumer<FinishedRecipe> output, ICondition condition) {
+        return recipe -> ConditionalRecipe.builder()
+                .addCondition(condition)
+                .addRecipe(recipe)
+                .generateAdvancement()
+                .build(output, recipe.getId());
     }
 
     @Override
-    protected void buildRecipes(@NotNull RecipeOutput output) {
-        RecipeOutput fluid = output.withConditions(new ModuleEnabledCondition(RepackagedModule.FLUID));
-        RecipeOutput energy = output.withConditions(new ModuleEnabledCondition(RepackagedModule.ENERGY));
+    protected void buildRecipes(@NotNull Consumer<FinishedRecipe> output) {
+        Consumer<FinishedRecipe> fluid = withCondition(output, new ModuleEnabledCondition(RepackagedModule.FLUID));
+        Consumer<FinishedRecipe> energy = withCondition(output, new ModuleEnabledCondition(RepackagedModule.ENERGY));
         /*
         The holy recipe
         A dev who forgot the recipe, a disassembly drone and a cat discussing the recipe for a block that connects and transports packages.
@@ -55,26 +63,26 @@ public class RepackagedRecipeProvider extends RecipeProvider implements IConditi
                 .define('c', Items.REDSTONE)
                 .unlockedBy("has_brass_ingot", has(AllItems.BRASS_INGOT)).save(energy);
         
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, RepackagedBlocks.PACKAGE_SHELF)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, RepackagedBlocks.PACKAGE_SHELF.get())
                 .pattern("a").pattern("b")
                 .define('a', AllItems.ELECTRON_TUBE)
                 .define('b', AllBlocks.PACKAGER)
                 .unlockedBy("has_packager", has(AllBlocks.PACKAGER)).save(output);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RepackagedItems.FLUID_GAUGE)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RepackagedItems.FLUID_GAUGE.get())
                 .requires(AllBlocks.FACTORY_GAUGE).requires(AllItems.COPPER_SHEET)
                 .unlockedBy("has_factory_gauge", has(AllBlocks.FACTORY_GAUGE)).save(fluid);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RepackagedItems.FLUID_GAUGE)
-                .requires(RepackagedItems.FLUID_GAUGE)
-                .unlockedBy("has_fluid_gauge", has(RepackagedItems.FLUID_GAUGE)).save(fluid, "repackaged:fluid_gauge_clear");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RepackagedItems.FLUID_GAUGE.get())
+                .requires(RepackagedItems.FLUID_GAUGE.get())
+                .unlockedBy("has_fluid_gauge", has(RepackagedItems.FLUID_GAUGE.get())).save(fluid, "repackaged:fluid_gauge_clear");
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RepackagedItems.ENERGY_GAUGE)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RepackagedItems.ENERGY_GAUGE.get())
                 .requires(AllBlocks.FACTORY_GAUGE).requires(AllItems.BRASS_SHEET)
                 .unlockedBy("has_factory_gauge", has(AllBlocks.FACTORY_GAUGE)).save(energy);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RepackagedItems.ENERGY_GAUGE)
-                .requires(RepackagedItems.ENERGY_GAUGE)
-                .unlockedBy("has_energy_gauge", has(RepackagedItems.ENERGY_GAUGE)).save(energy, "repackaged:energy_gauge_clear");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RepackagedItems.ENERGY_GAUGE.get())
+                .requires(RepackagedItems.ENERGY_GAUGE.get())
+                .unlockedBy("has_energy_gauge", has(RepackagedItems.ENERGY_GAUGE.get())).save(energy, "repackaged:energy_gauge_clear");
     }
 }

@@ -1,0 +1,28 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "repackaged:module_enabled",
+          "module": "energy"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "redstone",
+        "ingredients": [
+          {
+            "item": "create:factory_gauge"
+          },
+          {
+            "item": "create:brass_sheet"
+          }
+        ],
+        "result": {
+          "item": "repackaged:energy_gauge"
+        }
+      }
+    }
+  ]
+}

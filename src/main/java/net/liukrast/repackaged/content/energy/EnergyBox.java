@@ -1,5 +1,8 @@
 package net.liukrast.repackaged.content.energy;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import org.jetbrains.annotations.Nullable;
 import com.simibubi.create.AllSoundEvents;
 import net.liukrast.deployer.lib.logistics.packager.CustomPackageStyle;
 import net.liukrast.deployer.lib.logistics.packager.StockInventoryType;
@@ -13,7 +16,7 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 
 import java.util.function.Supplier;
 
@@ -32,12 +35,17 @@ public class EnergyBox extends UnwrappablePackageItem {
     }
 
     @Override
+    public @Nullable ICapabilityProvider initCapabilities(ItemStack stack, @Nullable CompoundTag nbt) {
+        return new BatteryEnergyStorage(stack);
+    }
+
+    @Override
     public InteractionResultHolder<ItemStack> open(Level worldIn, Player playerIn, InteractionHand handIn) {
         if(worldIn.isClientSide())
             return super.open(worldIn, playerIn, handIn);
         ItemStack box = playerIn.getItemInHand(handIn);
-        var energy = box.getCapability(Capabilities.EnergyStorage.ITEM);
-        if(energy != null && energy.getEnergyStored() >= RepackagedConfig.Server.BATTERY_LIGHTNING_SPAWN.getAsInt()) {
+        var energy = box.getCapability(ForgeCapabilities.ENERGY).resolve().orElse(null);
+        if(energy != null && energy.getEnergyStored() >= RepackagedConfig.Server.BATTERY_LIGHTNING_SPAWN.get()) {
             LightningBolt lightningBolt = EntityType.LIGHTNING_BOLT.create(worldIn);
             if(lightningBolt != null) {
                 lightningBolt.moveTo(playerIn.position());

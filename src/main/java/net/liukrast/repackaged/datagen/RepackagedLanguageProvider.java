@@ -1,5 +1,6 @@
 package net.liukrast.repackaged.datagen;
 
+import net.minecraft.core.registries.Registries;
 import net.liukrast.deployer.lib.helper.datagen.DeployerLanguageProviderImpl;
 import net.liukrast.repackaged.Repackaged;
 import net.liukrast.repackaged.registry.RepackagedBlocks;
@@ -57,7 +58,7 @@ public class RepackagedLanguageProvider extends DeployerLanguageProviderImpl {
         addPrefixed("gui.battery_charger.buffer", "Internal buffer:");
 
         createPonder(
-                RepackagedBlocks.BATTERY_CHARGER.asItem(),
+                RepackagedBlocks.BATTERY_CHARGER.get().asItem(),
                 "Charge your batteries with ⚡",
                 "Any FE storage can be used!",
                 "Just like packagers, battery chargers extract energy to create batteries",
@@ -77,7 +78,7 @@ public class RepackagedLanguageProvider extends DeployerLanguageProviderImpl {
         );
 
         createPonder(
-                RepackagedBlocks.PACKAGE_SHELF.asItem(),
+                RepackagedBlocks.PACKAGE_SHELF.get().asItem(),
                 "Reunite your orders with a package shelf",
                 "Sometimes, you might want to order multiple package types at the same time...",
                 "...but coming from different places, you might never get those packages in order in one place!",
@@ -89,7 +90,7 @@ public class RepackagedLanguageProvider extends DeployerLanguageProviderImpl {
         );
 
         createPonder(
-                RepackagedBlocks.PACKAGER_CONNECTOR.asItem(),
+                RepackagedBlocks.PACKAGER_CONNECTOR.get().asItem(),
                 "Sort your packages with a package connector",
                 "Sorting your packages with chutes can sometimes be tricky, especially in horizontal setups.",
                 "Place the connectors on your packagers and configure the connection with a Wrench...",
