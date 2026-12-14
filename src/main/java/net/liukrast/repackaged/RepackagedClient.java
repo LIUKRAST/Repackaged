@@ -1,5 +1,6 @@
 package net.liukrast.repackaged;
 
+import net.liukrast.repackaged.content.module.RepackagedModule;
 import com.simibubi.create.foundation.item.render.SimpleCustomRenderer;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.liukrast.deployer.lib.helper.ClientRegisterHelpers;
@@ -58,10 +59,14 @@ public class RepackagedClient {
                     var fluid = box.box.getOrDefault(RepackagedDataComponentTypes.BOTTLE_CONTENTS, SimpleFluidContent.EMPTY);
                     return !fluid.isEmpty();
                 });
-        ClientRegisterHelpers.registerStockKeeperTab(FluidTabScreen::new);
-        ClientRegisterHelpers.registerStockKeeperTab(EnergyTabScreen::new);
-        ClientRegisterHelpers.registerRedstoneRequesterTab(RepackagedStockInventoryTypes.FLUID.get(), FluidRequesterTabScreen::new);
-        ClientRegisterHelpers.registerRedstoneRequesterTab(RepackagedStockInventoryTypes.ENERGY.get(), EnergyRequesterTabScreen::new);
+        if(RepackagedModule.FLUID.isEnabled()) {
+            ClientRegisterHelpers.registerStockKeeperTab(FluidTabScreen::new);
+            ClientRegisterHelpers.registerRedstoneRequesterTab(RepackagedStockInventoryTypes.FLUID.get(), FluidRequesterTabScreen::new);
+        }
+        if(RepackagedModule.ENERGY.isEnabled()) {
+            ClientRegisterHelpers.registerStockKeeperTab(EnergyTabScreen::new);
+            ClientRegisterHelpers.registerRedstoneRequesterTab(RepackagedStockInventoryTypes.ENERGY.get(), EnergyRequesterTabScreen::new);
+        }
         ClientRegisterHelpers.registerGaugeSlot(RepackagedPanels.FLUID.get(), FluidGaugeSlot::new);
         ClientRegisterHelpers.registerGaugeSlot(RepackagedPanels.ENERGY.get(), EnergyGaugeSlot::new);
 

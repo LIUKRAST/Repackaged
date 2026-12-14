@@ -16,6 +16,25 @@ public class RepackagedConfig {
         static final ModConfigSpec SPEC = BUILDER.build();
     }
 
+    public static class Startup {
+        private Startup() {}
+        private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+
+        public static final ModConfigSpec.BooleanValue FLUID_MODULE = BUILDER
+                .comment("Enables fluid logistics: Fluid Packager, Fluid Gauge, bottles and the fluid tabs of Stock Keepers and Redstone Requesters")
+                .comment("When disabled, its items are hidden and cannot be crafted. They are still registered, so worlds that use them keep them")
+                .comment("REQUIRES RESTART!")
+                .define("fluidModule", true);
+
+        public static final ModConfigSpec.BooleanValue ENERGY_MODULE = BUILDER
+                .comment("Enables energy logistics: Battery Charger, Energy Gauge, batteries and the energy tabs of Stock Keepers and Redstone Requesters")
+                .comment("When disabled, its items are hidden and cannot be crafted. They are still registered, so worlds that use them keep them")
+                .comment("REQUIRES RESTART!")
+                .define("energyModule", true);
+
+        static final ModConfigSpec SPEC = BUILDER.build();
+    }
+
     public static class Server {
         private Server() {}
         private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();

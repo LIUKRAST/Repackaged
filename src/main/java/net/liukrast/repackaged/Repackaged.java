@@ -49,7 +49,9 @@ public class Repackaged {
         RepackagedCreativeModeTabs.register(eventBus);
         RepackagedPanels.register(eventBus);
         RepackagedArmInteractionPointTypes.register(eventBus);
+        RepackagedConditionCodecs.register(eventBus);
 
+        container.registerConfig(ModConfig.Type.STARTUP, RepackagedConfig.Startup.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, RepackagedConfig.Server.SPEC);
 
         BlockMovementChecks.registerAttachedCheck((state, level, pos, dir) -> {

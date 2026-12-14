@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "repackaged:module_enabled",
+      "module": "fluid"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
