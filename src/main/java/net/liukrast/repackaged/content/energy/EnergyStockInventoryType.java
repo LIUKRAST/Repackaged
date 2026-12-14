@@ -270,4 +270,9 @@ public class EnergyStockInventoryType extends StockInventoryType<Energy, EnergyS
     public Capability<IEnergyStorage> getBlockCapability() {
         return ForgeCapabilities.ENERGY;
     }
+
+    @Override
+    public Component describe(EnergyStack value) {
+        return Component.literal(value.getAmount() + "⚡");
+    }
 }

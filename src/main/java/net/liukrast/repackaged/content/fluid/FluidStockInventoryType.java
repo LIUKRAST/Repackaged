@@ -262,4 +262,9 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
     public Capability<IFluidHandler> getBlockCapability() {
         return ForgeCapabilities.FLUID_HANDLER;
     }
+
+    @Override
+    public Component describe(FluidStack value) {
+        return value.getDisplayName().copy().append(" x" + value.getAmount() + "Mb");
+    }
 }
