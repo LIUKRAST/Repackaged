@@ -270,4 +270,9 @@ public class EnergyStockInventoryType extends StockInventoryType<Energy, EnergyS
     public BlockCapability<IEnergyStorage, @Nullable Direction> getBlockCapability() {
         return Capabilities.EnergyStorage.BLOCK;
     }
+
+    @Override
+    public Component describe(EnergyStack value) {
+        return Component.literal(value.getAmount() + "⚡");
+    }
 }

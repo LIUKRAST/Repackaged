@@ -262,4 +262,9 @@ public class FluidStockInventoryType extends StockInventoryType<Fluid, FluidStac
     public BlockCapability<IFluidHandler, @Nullable Direction> getBlockCapability() {
         return Capabilities.FluidHandler.BLOCK;
     }
+
+    @Override
+    public Component describe(FluidStack value) {
+        return value.getHoverName().copy().append(" x" + value.getAmount() + "Mb");
+    }
 }
