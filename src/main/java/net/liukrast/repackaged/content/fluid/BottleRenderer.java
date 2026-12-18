@@ -4,16 +4,23 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.foundation.item.render.CustomRenderedItemModel;
 import com.simibubi.create.foundation.item.render.CustomRenderedItemModelRenderer;
 import com.simibubi.create.foundation.item.render.PartialItemModelRenderer;
+import com.simibubi.create.foundation.item.render.SimpleCustomRenderer;
 import net.createmod.catnip.platform.ForgeCatnipServices;
 import net.liukrast.deployer.lib.logistics.packager.GenericPackageItem;
 import net.liukrast.repackaged.RepackagedConfig;
 import net.liukrast.repackaged.registry.RepackagedDataComponentTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.fluids.FluidStack;
 
 public class BottleRenderer extends CustomRenderedItemModelRenderer {
+
+    public static IClientItemExtensions clientExtensions(Item item) {
+        return SimpleCustomRenderer.create(item, new BottleRenderer());
+    }
 
     @Override
     protected void render(ItemStack stack, CustomRenderedItemModel model, PartialItemModelRenderer renderer, ItemDisplayContext transformType, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {

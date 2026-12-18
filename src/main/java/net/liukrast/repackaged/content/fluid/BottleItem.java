@@ -1,6 +1,5 @@
 package net.liukrast.repackaged.content.fluid;
 
-import com.simibubi.create.foundation.item.render.SimpleCustomRenderer;
 import net.liukrast.deployer.lib.logistics.packager.CustomPackageStyle;
 import net.liukrast.deployer.lib.logistics.packager.StockInventoryType;
 import net.liukrast.repackaged.content.UnwrappablePackageItem;
@@ -16,6 +15,8 @@ public class BottleItem extends UnwrappablePackageItem {
 
     @Override
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(SimpleCustomRenderer.create(this, new BottleRenderer()));
+        // Built inside BottleRenderer: a renderer created here would make the verifier load
+        // client-only classes when BottleItem is loaded on a dedicated server
+        consumer.accept(BottleRenderer.clientExtensions(this));
     }
 }
